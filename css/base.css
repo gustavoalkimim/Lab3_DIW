@@ -93,3 +93,9 @@ input, textarea { caret-color: var(--orquidea-700); }
   .btn, .form-control, .form-select, .painel, .selo { border: 1px solid ButtonText; }
   :focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
 }
+
+/* Tema escuro: fundo grafite liso (sem manchas de cor), seleção e cursor em lilás */
+[data-bs-theme="dark"] body { background: var(--cor-fundo); }
+[data-bs-theme="dark"] ::selection { background: oklch(40% 0.08 330); color: oklch(97% 0.005 300); }
+[data-bs-theme="dark"] { scrollbar-color: var(--grafite-600) var(--grafite-950); }
+[data-bs-theme="dark"] input, [data-bs-theme="dark"] textarea { caret-color: var(--cor-acento); }

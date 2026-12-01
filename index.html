@@ -6,6 +6,15 @@
   <meta name="description" content="SIGMA, Sistema de Matrículas: currículo do semestre, matrículas em disciplinas obrigatórias e optativas, turmas dos professores e notificação ao sistema de cobranças (DIW · Laboratório 03).">
   <title>SIGMA · Sistema de Matrículas</title>
   <link rel="icon" type="image/png" href="img/favicon.png">
+  <!-- Aplica o tema salvo antes de desenhar a página (padrão: claro) -->
+  <script>
+    (function () {
+      var p = "claro";
+      try { p = localStorage.getItem("sigma-tema") || "claro"; } catch (e) {}
+      var escuro = p === "escuro" || (p === "sistema" && matchMedia("(prefers-color-scheme: dark)").matches);
+      document.documentElement.setAttribute("data-bs-theme", escuro ? "dark" : "light");
+    })();
+  </script>
   <link rel="preload" href="vendor/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="vendor/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
@@ -21,9 +30,11 @@
   <nav class="navbar navbar-expand-xl navbar-light barra sticky-top" aria-label="Navegação principal">
     <div class="container">
       <a class="navbar-brand marca" href="#inicio" aria-label="SIGMA, início">
-        <img class="marca-logo" src="img/PNG1.png" alt="SIGMA" width="1175" height="338">
+        <img class="marca-logo so-claro" src="img/PNG1.png" alt="SIGMA" width="1175" height="338">
+        <img class="marca-logo so-escuro" src="img/PNG1-escuro.png" alt="SIGMA" width="1175" height="338">
       </a>
-      <button class="navbar-toggler d-none ms-auto" id="botao-menu" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+      <div class="ms-auto me-2 order-xl-last ms-xl-3 me-xl-0" id="tema-barra"></div>
+      <button class="navbar-toggler d-none" id="botao-menu" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
         <span class="navbar-toggler-icon"></span>
       </button>
       <div class="collapse navbar-collapse" id="menu-principal">

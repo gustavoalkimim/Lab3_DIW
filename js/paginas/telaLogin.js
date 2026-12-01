@@ -13,7 +13,8 @@ export function telaLogin(area) {
   area.innerHTML = `
     <div class="acesso">
       <section class="acesso-apresentacao" aria-labelledby="acesso-titulo">
-        <img class="acesso-logo" src="img/PNG2.png" alt="SIGMA, Sistema de Matrículas PUC Minas" width="816" height="526">
+        <img class="acesso-logo so-claro" src="img/PNG2.png" alt="SIGMA, Sistema de Matrículas PUC Minas" width="816" height="526">
+        <img class="acesso-logo so-escuro" src="img/PNG2-escuro.png" alt="SIGMA, Sistema de Matrículas PUC Minas" width="816" height="526">
         <h1 id="acesso-titulo">Monte seu semestre dentro do período de matrículas.</h1>
         <p class="acesso-lide">A secretaria publica o currículo do semestre. Cada aluno escolhe até 4 disciplinas obrigatórias e 2 optativas, e os professores acompanham quem está em cada turma.</p>
         <ol class="regras">

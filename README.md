@@ -128,7 +128,7 @@ A universidade quer informatizar as matrículas. O enunciado define:
 
 **Geral**
 - Login pelo Supabase Auth; telas e menu montados conforme o papel.
-- Identidade visual SIGMA: logo própria, papel claro com toques de ciano, lilás-rosado e verde-menta; layout responsivo; retorno visual em toda ação (carregando, sucesso, erro sem perder o que foi digitado).
+- Identidade visual SIGMA: logo própria, tema claro (padrão: papel claro com toques de ciano, lilás-rosado e verde-menta) e tema escuro (grafite neutro com destaques em lilás claro), escolhidos pelo botão na barra; layout responsivo; retorno visual em toda ação (carregando, sucesso, erro sem perder o que foi digitado).
 - **Modo demonstração**: sem as chaves do Supabase, o mesmo sistema roda com os dados no `localStorage`, para apresentar sem internet.
 
 ---
@@ -138,7 +138,7 @@ A universidade quer informatizar as matrículas. O enunciado define:
 ### 💻 Front-end
 - **HTML5, CSS3 e JavaScript** (módulos ES, sem etapa de build).
 - **Bootstrap 5.3.3** (CSS e `bootstrap.bundle.min.js`, cópia local em `vendor/`): navbar com *collapse*, grid, `card`, `badge`, `alert`, `modal`, `toast`, `table`, `nav-tabs`, `input-group`, `form-control`/`form-select` com validação (`was-validated`, `invalid-feedback`). **Bootstrap Icons 1.11.3**.
-- Fonte **Barlow** (local) e design system próprio aplicado por cima do Bootstrap com variáveis CSS (`css/tokens.css`): tinta em azul da marca, ação em ciano, destaques em lilás-rosado, sucesso em verde-menta. Logos em `img/PNG1.png` (barra) e `img/PNG2.png` (login).
+- Fonte **Barlow** (local) e design system próprio aplicado por cima do Bootstrap com variáveis CSS (`css/tokens.css`): tinta em azul da marca, ação em ciano, destaques em lilás-rosado, sucesso em verde-menta. Tema escuro com os mesmos tokens (`[data-bs-theme="dark"]` do Bootstrap), em grafite neutro. Logos em `img/PNG1.png` (barra) e `img/PNG2.png` (login), com versões claras `-escuro.png` para o tema escuro.
 
 ### 🖥️ Back-end (BaaS)
 - **Supabase**: PostgreSQL, PostgREST (API REST automática) e **Supabase Auth** (e-mail e senha).
@@ -216,7 +216,7 @@ Atributos com os mesmos nomes das colunas do Supabase (as chaves estrangeiras ap
 | Classes | "0..6 por semestre" virou `0..*` com restrição OCL (≤ 4 obrigatórias e ≤ 2 optativas por currículo). | Limite por semestre é restrição, não multiplicidade. |
 | Classes | Módulo `sessao` (login) com nota "senha em auth.users"; dependência Aluno → SistemaCobrancas. | O requisito "todos têm senha" não aparecia; Aluno chama `notificar()`. |
 | Pacotes | Nota corrigida: `js/paginas` só importa `js/gestao` (o modo demonstração chega pela `sessao.js`). | Na v1 a nota dizia isso, mas `app.js` importava `js/dados`; o código foi corrigido. |
-| Geral | O projeto passou a se chamar **SIGMA**, com logo própria, e o visual foi refeito em tons claros (o tema escuro e o `tema.js` saíram). | Identidade definida pelo grupo; o visual anterior, herdado do Lab 02, era escuro demais. |
+| Geral | O projeto passou a se chamar **SIGMA**, com logo própria, e o visual foi refeito: tema claro em tons suaves e tema escuro em grafite neutro (`tema.js`). | Identidade definida pelo grupo; o visual anterior, herdado do Lab 02, era escuro demais. |
 | Pacotes | Pacote "supabase (scripts SQL)" separado do serviço em execução; `index.html` carrega CSS **e JS** de `vendor`. | Os scripts são código; o serviço aparece no diagrama de componentes. |
 | Componentes | Sem notação de implantação («device», «cloud»); interfaces fornecidas e requeridas (Regras, IBanco, cliente Supabase, Auth API, REST API, SQL, Web Storage); `supabaseBanco.js` e `bancoLocal.js` aparecem. | Diagrama de componentes mostra componentes e interfaces. |
 | Componentes | Sistema de Cobranças recebe pela tabela `notificacoes_cobranca` (INSERT), com nota sobre o Database Webhook em produção. | Na v1 ele "lia" o banco direto, o que a RLS impede. |
@@ -280,7 +280,7 @@ O site é estático e fica no **GitHub Pages** (Settings → Pages → *Deploy f
 ```
 .
 ├── index.html                 # página única; as telas são montadas pelo JS
-├── img/                       # logos PNG1 (barra), PNG2 (login) e favicon
+├── img/                       # logos PNG1 (barra), PNG2 (login), versões -escuro e favicon
 ├── css/
 │   ├── tokens.css             # cores, espaços e tipografia (claro e escuro)
 │   ├── base.css               # ajustes globais sobre o Bootstrap
@@ -364,6 +364,10 @@ Prints geradas automaticamente no modo demonstração (`npm run prints`), repeti
 | Celular · matrícula | Celular · menu |
 | --- | --- |
 | ![Matrícula no celular](docs/prints/15-celular-matricula.png) | ![Menu no celular](docs/prints/16-celular-menu.png) |
+
+| Tema escuro · login | Tema escuro · matrícula |
+| --- | --- |
+| ![Login no tema escuro](docs/prints/17-tema-escuro-login.png) | ![Matrícula no tema escuro](docs/prints/19-tema-escuro-matricula.png) |
 
 ---
 

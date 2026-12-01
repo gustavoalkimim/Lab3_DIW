@@ -152,3 +152,28 @@
 .acoes-linha { flex-wrap: nowrap; }
 .col-professor { min-width: 8.5rem; }
 .motivo { color: var(--cor-texto-3); }
+
+/* Logos: versão azul no tema claro, versão clara no escuro */
+[data-bs-theme="dark"] .so-claro, [data-bs-theme="light"] .so-escuro { display: none !important; }
+
+/* Tema escuro: os pontos que usavam tons fixos do papel claro */
+[data-bs-theme="dark"] .barra { box-shadow: 0 6px 20px oklch(0% 0 0 / 0.3); }
+[data-bs-theme="dark"] .barra::after { opacity: 0.55; }
+[data-bs-theme="dark"] .barra .nav-link:hover { background: var(--grafite-800); }
+[data-bs-theme="dark"] .barra .nav-link.active { color: var(--cor-destaque-texto); background: var(--cor-destaque); }
+[data-bs-theme="dark"] .barra .btn-barra {
+  --bs-btn-bg: var(--grafite-850); --bs-btn-border-color: var(--grafite-600);
+  --bs-btn-hover-bg: var(--grafite-800); --bs-btn-hover-border-color: var(--grafite-500);
+  --bs-btn-active-bg: var(--grafite-700);
+}
+[data-bs-theme="dark"] .regras-numero { background: var(--grafite-850); color: var(--cor-link); border-color: var(--grafite-700); }
+[data-bs-theme="dark"] .numeros div { background: var(--grafite-850); }
+[data-bs-theme="dark"] .numeros div:nth-child(1) { box-shadow: inset 0 2px 0 var(--cor-info); }
+[data-bs-theme="dark"] .numeros div:nth-child(2) { box-shadow: inset 0 2px 0 var(--cor-acento); }
+[data-bs-theme="dark"] .numeros div:nth-child(3) { box-shadow: inset 0 2px 0 var(--cor-aviso); }
+[data-bs-theme="dark"] .numeros div:nth-child(4) { box-shadow: inset 0 2px 0 var(--cor-sucesso); }
+[data-bs-theme="dark"] .painel-destaque { border-top-color: var(--cor-acento); }
+[data-bs-theme="dark"] .cartao-marcado { border-color: oklch(52% 0.07 158); background: var(--painel-fundo); }
+[data-bs-theme="dark"] .modal-backdrop { --bs-backdrop-bg: oklch(5% 0 0); --bs-backdrop-opacity: 0.6; }
+[data-bs-theme="dark"] .btn-success { --bs-btn-bg: oklch(80% 0.11 158); --bs-btn-border-color: oklch(80% 0.11 158); --bs-btn-hover-bg: oklch(86% 0.09 158); --bs-btn-hover-border-color: oklch(86% 0.09 158); --bs-btn-color: oklch(18% 0.02 160); --bs-btn-hover-color: oklch(18% 0.02 160); }
+[data-bs-theme="dark"] .btn-danger { --bs-btn-bg: oklch(72% 0.13 18); --bs-btn-border-color: oklch(72% 0.13 18); --bs-btn-hover-bg: oklch(78% 0.11 18); --bs-btn-hover-border-color: oklch(78% 0.11 18); --bs-btn-color: oklch(18% 0.03 18); --bs-btn-hover-color: oklch(18% 0.03 18); --bs-btn-active-bg: oklch(68% 0.14 18); --bs-btn-active-color: oklch(18% 0.03 18); }

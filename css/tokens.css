@@ -130,3 +130,63 @@
   --painel-borda: var(--papel-200);
   --anel-foco: 0 0 0 2px var(--papel-0), 0 0 0 4px var(--cor-foco);
 }
+
+/* Tema escuro: grafite neutro (quase sem matiz), texto claro, destaques em lilás claro.
+   Sem azul-marinho, sem verde-petróleo, sem laranja. */
+[data-bs-theme="dark"] {
+  color-scheme: dark;
+  --grafite-950: oklch(16.5% 0.006 300);
+  --grafite-900: oklch(20% 0.007 300);
+  --grafite-850: oklch(23% 0.008 300);
+  --grafite-800: oklch(26.5% 0.009 300);
+  --grafite-700: oklch(31% 0.01 300);
+  --grafite-600: oklch(38% 0.011 300);
+  --grafite-500: oklch(52% 0.012 300);
+
+  --cor-fundo: var(--grafite-950);
+  --cor-superficie: var(--grafite-900);
+  --cor-superficie-2: var(--grafite-850);
+  --cor-superficie-3: var(--grafite-800);
+  --cor-barra: var(--grafite-900);
+  --cor-barra-texto: oklch(95% 0.006 300);
+  --cor-barra-texto-2: oklch(76% 0.012 300);
+  --cor-texto: oklch(95% 0.006 300);
+  --cor-texto-2: oklch(84% 0.01 300);
+  --cor-texto-3: oklch(72% 0.012 300);
+  --cor-borda: var(--grafite-700);
+  --cor-borda-forte: var(--grafite-600);
+  --cor-borda-controle: var(--grafite-500);
+  --cor-acao: oklch(82% 0.085 320);
+  --cor-acao-hover: oklch(87% 0.07 320);
+  --cor-acao-press: oklch(78% 0.09 320);
+  --cor-acao-texto: oklch(18% 0.02 310);
+  --cor-acao-suave: oklch(27% 0.03 320);
+  --cor-link: oklch(85% 0.075 320);
+  --cor-foco: oklch(82% 0.1 330);
+  --cor-acento: oklch(78% 0.1 330);
+  --cor-destaque: oklch(29% 0.045 330);
+  --cor-destaque-texto: oklch(87% 0.07 330);
+  --cor-sucesso: oklch(80% 0.11 158);
+  --cor-sucesso-fundo: oklch(27% 0.035 158);
+  --cor-sucesso-texto: oklch(87% 0.09 158);
+  --cor-aviso: oklch(85% 0.12 95);
+  --cor-aviso-fundo: oklch(29% 0.035 95);
+  --cor-aviso-texto: oklch(89% 0.09 95);
+  --cor-erro: oklch(74% 0.13 18);
+  --cor-erro-fundo: oklch(28% 0.045 18);
+  --cor-erro-texto: oklch(85% 0.08 18);
+  --cor-info: oklch(82% 0.06 225);
+  --cor-info-fundo: oklch(27% 0.02 250);
+  --cor-info-texto: oklch(86% 0.05 225);
+  --cor-neutro-fundo: var(--grafite-800);
+  --cor-neutro-texto: oklch(82% 0.01 300);
+  --sombra-1: 0 1px 2px oklch(0% 0 0 / 0.35), 0 4px 14px oklch(0% 0 0 / 0.25);
+  --sombra-2: 0 18px 44px oklch(0% 0 0 / 0.5), 0 2px 8px oklch(0% 0 0 / 0.35);
+
+  --botao-secundario-borda: var(--grafite-600);
+  --campo-fundo: var(--grafite-850);
+  --campo-borda: var(--grafite-600);
+  --painel-fundo: var(--grafite-900);
+  --painel-borda: var(--grafite-700);
+  --anel-foco: 0 0 0 2px var(--grafite-900), 0 0 0 4px var(--cor-foco);
+}

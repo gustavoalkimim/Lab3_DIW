@@ -31,7 +31,7 @@ export function desenhar({ medir, versao }) {
   const pagina = pacoteArquivos(X, 120, W, "interface (raiz)", "Página única e estilos sobre o Bootstrap",
     ["index.html", "css/tokens.css", "css/base.css", "css/componentes.css", "css/telas.css"], 3, CINZA);
   const paginas = pacoteArquivos(X, pagina.base + 90, W, "js/paginas", "Construção dinâmica das páginas: uma tela por arquivo, montada pelo papel do usuário",
-    ["app.js (rotas por papel)", "ui.js (Bootstrap: modais, toasts, selos)", "telaLogin.js", "telaInicio.js", "telaCurriculos.js",
+    ["app.js (rotas por papel)", "ui.js (Bootstrap: modais, toasts, selos)", "tema.js (claro e escuro)", "telaLogin.js", "telaInicio.js", "telaCurriculos.js",
       "telaDisciplinas.js", "telaCursos.js", "telaUsuarios.js", "telaCobrancas.js", "telaMatricula.js", "telaHistorico.js", "telaTurmas.js"], 3, ROXO);
   const gestao = pacoteArquivos(X, paginas.base + 90, W, "js/gestao", "Regras de negócio: uma classe do diagrama de classes por arquivo",
     ["registro.js (Registro)", "usuarios.js (Usuario, Aluno,", "   Professor, Secretaria)", "sessao.js (login, papel, modo demo)", "cursos.js (Curso)", "disciplinas.js (Disciplina)",

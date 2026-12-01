@@ -33,12 +33,13 @@ try {
   };
   const clicar = async (seletor, ms = 700) => { await page.click(seletor); await espera(ms); };
   const ir = async hash => { await page.evaluate(h => { location.hash = h; }, hash); await espera(900); };
-  const preparar = async () => {
+  const preparar = async (tema = "claro") => {
     await page.goto(URL_SITE);
-    await page.evaluate(() => {
+    await page.evaluate(t => {
       localStorage.clear(); sessionStorage.clear();
+      localStorage.setItem("sigma-tema", t);
       sessionStorage.setItem("unimatricula-aviso-demo-fechado", "1");
-    });
+    }, tema);
     await page.goto(URL_SITE);
     await espera(600);
   };
@@ -117,6 +118,14 @@ try {
   await print("15-celular-matricula");
   await page.$eval("#botao-menu", b => b.click()); await espera(600);
   await print("16-celular-menu");
+
+  // Tema escuro
+  await preparar("escuro");
+  await page.setViewport({ width: 1366, height: 860, deviceScaleFactor: 1 });
+  await page.reload(); await espera(600);
+  await print("17-tema-escuro-login");
+  await entrar("diego@example.com");
+  await print("19-tema-escuro-matricula");
 } finally {
   await browser.close();
   servidor.close();
