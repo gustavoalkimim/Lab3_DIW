@@ -2,9 +2,8 @@
 
 > **Documento de planejamento inicial.** Algumas decisões mudaram durante o desenvolvimento e a revisão (por exemplo: a optativa agora assume a vaga de uma obrigatória cancelada, o encerramento é uma função no banco e a cobrança de fechamento é automática). A versão final das decisões está no README.md.
 
-Base: enunciado `DIW_-_LABORATÓRIO_03_-_Sistema_de_Matrículas.pdf` + `..\REFERENCIA_DIW.md`.
+Base: enunciado do Laboratório 03 — Sistema de Matrículas.
 Valor: 15 pontos. Stack obrigatória: HTML5 + CSS3 + JavaScript puro, **Bootstrap 5**, **Supabase** (PostgreSQL + Auth) via **supabase-js**.
-Pasta de trabalho: `C:\Users\Lucas\Documents\Faculdade\02_Periodo\DIW\Front\lab3`.
 
 Critérios de avaliação: (1) sistema atende aos requisitos; (2) diagrama de classes e de arquitetura batem com o código; (3) modelos atualizados ao longo do projeto (guardar v1 e v2).
 
