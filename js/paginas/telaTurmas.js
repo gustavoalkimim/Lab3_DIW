@@ -1,4 +1,3 @@
-// Professor: consulta os alunos matriculados em cada disciplina que leciona
 import { $, cabecalho, selo, situacaoOferta, ocupacao, esc, vazio, carregando, plural, porId, comBotao } from "./ui.js";
 import { Curriculo } from "../gestao/curriculos.js";
 import { Disciplina } from "../gestao/disciplinas.js";

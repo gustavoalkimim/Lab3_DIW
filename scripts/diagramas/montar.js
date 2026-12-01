@@ -1,9 +1,6 @@
-// Converte a descrição simplificada dos diagramas em elementos completos do Excalidraw
-// e exporta SVG/PNG com a própria biblioteca do Excalidraw (@excalidraw/utils).
-// Roda dentro do navegador (aberto pelo scripts/gerar-diagramas.mjs).
 import { exportScene } from "/node_modules/@excalidraw/utils/dist/prod/index.js";
 
-const FONTE = 5; // Excalifont, a letra "à mão" padrão do Excalidraw
+const FONTE = 5;
 const ALTURA_LINHA = 1.25;
 const FONTES_CSS = { 5: "Excalifont", 1: "Virgil", 2: "Liberation Sans", 3: "Cascadia Code" };
 
@@ -56,10 +53,6 @@ function elementoTexto(id, x, y, texto, o = {}) {
   };
 }
 
-// Descrição simplificada → elementos do Excalidraw
-//   { tipo: "ret" | "elipse" | "losango", id, x, y, w, h, fundo, cor, redondo, tracejado, rotulo: { texto, tamanho, cor } }
-//   { tipo: "texto", id, x, y, texto, tamanho, cor, alinhar }
-//   { tipo: "seta" | "linha", id, pontos: [[x, y], ...] absolutos, inicio, fim, tracejado, cor, rotulo }
 export function montar(descricao) {
   semente = 7;
   const elementos = [];
@@ -80,7 +73,6 @@ export function montar(descricao) {
       };
       elementos.push(el);
       if (d.rotulo) {
-        // rótulo solto no ponto indicado (ou no meio do 1º trecho), com fundo branco para não cruzar a linha
         const [mx, my] = d.rotulo.em ?? [(d.pontos[0][0] + d.pontos[1][0]) / 2, (d.pontos[0][1] + d.pontos[1][1]) / 2];
         const tam = d.rotulo.tamanho ?? 15;
         const { largura, altura } = medir(d.rotulo.texto, tam);

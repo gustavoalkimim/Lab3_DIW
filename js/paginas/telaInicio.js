@@ -1,4 +1,3 @@
-// Painel da secretaria: situação do semestre atual e o que precisa de atenção
 import { cabecalho, selo, data, esc, vazio, plural, carregando, porId } from "./ui.js";
 import { Curriculo } from "../gestao/curriculos.js";
 import { Aluno, Professor } from "../gestao/usuarios.js";

@@ -1,4 +1,3 @@
-// Aluno: matrículas por semestre, resultado do encerramento e cobranças enviadas
 import { cabecalho, selo, esc, vazio, carregando, dataHora, plural, porId } from "./ui.js";
 import { Curriculo } from "../gestao/curriculos.js";
 import { Oferta } from "../gestao/ofertas.js";
@@ -26,7 +25,6 @@ export async function telaHistorico(area, aluno) {
     }))
     .filter(s => s.itens.length || s.avisos.length);
 
-  // Resultado visível da matrícula depois do encerramento do período
   const resultado = (m, oferta) => {
     if (m.status === "cancelada") return oferta.status === "cancelada" ? selo("cancelada", "Disciplina cancelada") : selo("matricula_cancelada", "Cancelada por você");
     if (oferta.status === "ativa") return selo("ativa", "Vai ocorrer");

@@ -1,4 +1,3 @@
-// Secretaria: mantém alunos, professores e outras contas da secretaria
 import { $, cabecalho, esc, vazio, carregando, avisar, abrirModal, fecharModal, aoEnviar, confirmar, recarregar, campo, opcoes, porId } from "./ui.js";
 import { Usuario, Aluno, Professor, Secretaria } from "../gestao/usuarios.js";
 import { Curso } from "../gestao/cursos.js";

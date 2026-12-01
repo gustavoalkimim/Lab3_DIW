@@ -1,6 +1,3 @@
-// Modo demonstração: imita a interface do Supabase guardando as tabelas no localStorage.
-// Serve para apresentar o sistema sem internet e no GitHub Pages sem um projeto Supabase configurado.
-// Login e restrições aqui são simulados; a segurança real está no Supabase (RLS + triggers).
 import { criarBaseDemo } from "./seedDemo.js";
 
 const CHAVE = "unimatricula-banco-demo";
@@ -37,7 +34,7 @@ function carregar() {
 
 const salvar = () => localStorage.setItem(CHAVE, JSON.stringify(base));
 const copia = valor => structuredClone(valor);
-const espera = () => new Promise(r => setTimeout(r, 120)); // simula a latência da rede
+const espera = () => new Promise(r => setTimeout(r, 120));
 const mesmo = (a, b) => String(a) === String(b);
 
 function erroBanco(mensagem, codigo) {
@@ -145,7 +142,6 @@ export function tabela(nome) {
 
 const hoje = () => new Date().toLocaleDateString("sv-SE");
 
-// Disciplinas e créditos que a notificação leva (o trigger preencher_notificacao faz o mesmo no banco)
 function itensCobranca(alunoId, curriculoId) {
   const ofertas = linhas("ofertas").filter(o => mesmo(o.curriculo_id, curriculoId));
   return linhas("matriculas")
@@ -158,9 +154,7 @@ function itensCobranca(alunoId, curriculoId) {
     .sort((a, b) => a.codigo.localeCompare(b.codigo));
 }
 
-// Mesmas funções do supabase/02_funcoes.sql
 const FUNCOES = {
-  // Encerramento do período (mesmos passos da função encerrar_periodo do banco)
   encerrar_periodo({ p_curriculo }) {
     const curriculo = linhas("curriculos").find(c => mesmo(c.id, p_curriculo));
     if (!curriculo || curriculo.status !== "aberto") throw new Error("Só é possível encerrar um período aberto.");

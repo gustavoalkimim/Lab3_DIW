@@ -1,7 +1,6 @@
 import { $, esc, recarregar } from "./ui.js";
 import { entrar, mostrarContasDeTeste } from "../gestao/sessao.js";
 
-// Contas fictícias criadas por supabase/04_seed.sql e pelo modo demonstração
 const CONTAS_DEMO = [
   ["Secretaria", "secretaria@example.com", "building"],
   ["Aluno · Diego Martins", "diego@example.com", "mortarboard"],

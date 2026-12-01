@@ -1,4 +1,3 @@
-// Aluno: matricula-se em até 4 obrigatórias + 2 optativas, cancela e confirma a inscrição (notifica cobranças)
 import { $, cabecalho, selo, situacaoOferta, ocupacao, data, dataHora, esc, vazio, carregando, avisar, confirmar, fecharModal, recarregar, plural, porId, comBotao } from "./ui.js";
 import { Curriculo } from "../gestao/curriculos.js";
 import { Disciplina } from "../gestao/disciplinas.js";
@@ -104,7 +103,6 @@ export async function telaMatricula(area, aluno) {
         const d = nomeDisc(o);
         const minha = minhaDe(o);
         const matriculado = minha?.status === "ativa";
-        // Motivo visível (tooltip em botão desabilitado não aparece no mouse, no teclado nem no leitor de tela)
         const motivoTexto = () => {
           const motivos = [];
           if (!aberto) motivos.push("Fora do período de matrículas.");

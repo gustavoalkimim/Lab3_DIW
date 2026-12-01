@@ -1,4 +1,3 @@
-/* Barra clara: papel branco, filete com as três cores da marca embaixo */
 .barra {
   background: var(--cor-barra);
   color: var(--cor-barra-texto);
@@ -107,7 +106,6 @@
   --bs-btn-active-bg: var(--cor-erro-fundo);
   --bs-btn-active-color: var(--cor-erro-texto);
 }
-/* Ações destrutivas: rosa forte (não vermelho escuro); confirmações: verde-menta com tinta escura */
 .btn-danger {
   --bs-btn-bg: var(--rosa-700); --bs-btn-border-color: var(--rosa-700); --bs-btn-color: var(--papel-0);
   --bs-btn-hover-bg: var(--rosa-500); --bs-btn-hover-border-color: var(--rosa-500); --bs-btn-hover-color: var(--papel-0);

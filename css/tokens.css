@@ -6,15 +6,11 @@
 @font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
 @font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
 
-/* SIGMA · tokens do design system em 3 camadas: primitivos, semânticos e componentes.
-   Mundo visual: papel claro com toques de ciano, lilás-rosado e verde-menta; a tinta (texto)
-   é o azul da marca escurecido. Só tema claro. */
 :root {
-  /* tinta: o azul da logo, do mais escuro (texto) ao mais claro */
   --tinta-950: oklch(24% 0.05 258);
   --tinta-800: oklch(33% 0.07 257);
   --tinta-700: oklch(40% 0.1 256);
-  --tinta-600: oklch(46% 0.13 255);   /* azul da marca */
+  --tinta-600: oklch(46% 0.13 255);
   --tinta-500: oklch(52% 0.05 255);
   --tinta-400: oklch(64% 0.035 255);
 
@@ -74,7 +70,6 @@
 
   --z-barra: 1030;
 
-  /* Semânticos */
   color-scheme: light;
   --cor-fundo: var(--papel-50);
   --cor-superficie: var(--papel-0);
@@ -116,7 +111,6 @@
   --sombra-1: 0 1px 2px oklch(30% 0.01 255 / 0.06), 0 4px 14px oklch(30% 0.01 255 / 0.05);
   --sombra-2: 0 16px 40px oklch(30% 0.01 255 / 0.14), 0 2px 8px oklch(30% 0.01 255 / 0.06);
 
-  /* Componentes */
   --botao-primario-fundo: var(--cor-acao);
   --botao-primario-fundo-hover: var(--cor-acao-hover);
   --botao-primario-fundo-press: var(--cor-acao-press);
@@ -131,8 +125,6 @@
   --anel-foco: 0 0 0 2px var(--papel-0), 0 0 0 4px var(--cor-foco);
 }
 
-/* Tema escuro: grafite neutro (quase sem matiz), texto claro, destaques em lilás claro.
-   Sem azul-marinho, sem verde-petróleo, sem laranja. */
 [data-bs-theme="dark"] {
   color-scheme: dark;
   --grafite-950: oklch(16.5% 0.006 300);

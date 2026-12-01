@@ -1,4 +1,3 @@
-// Diagrama de estados: Currículo, Oferta e Matrícula
 import { criarUml, CORES } from "../uml.js";
 
 export function desenhar({ medir, versao }) {
@@ -18,7 +17,6 @@ export function desenhar({ medir, versao }) {
     { tipo: "texto", id: u.id("zona-classe"), x: 50, y: y + 42, texto: classe, tamanho: 15, cor: "#495057" }
   ];
 
-  // Currículo
   let y = 110;
   els.push(...zona(y, 210, "Currículo", "curriculos.status"));
   const yc = y + 110;
@@ -32,7 +30,6 @@ export function desenhar({ medir, versao }) {
   els.push(u.seta([[810, yc], [1040, yc]], { rotulo: { texto: "encerrarPeriodo()", em: [925, yc - 26] } }));
   els.push(u.seta([[1210, yc], [1290, yc]]));
 
-  // Oferta
   y = 350;
   els.push(...zona(y, 300, "Oferta (disciplina no semestre)", "ofertas.status"));
   const yo = y + 150;
@@ -52,7 +49,6 @@ export function desenhar({ medir, versao }) {
   els.push(...n1.els);
   els.push(u.linha([[n1.cx, n1.y], [315, yo + 30]], { tracejado: true, cor: "#e67700", espessura: 1.5 }));
 
-  // Matrícula
   y = 680;
   els.push(...zona(y, 230, "Matrícula", "matriculas.status"));
   const ym = y + 130;

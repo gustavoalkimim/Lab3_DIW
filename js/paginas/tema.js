@@ -1,4 +1,3 @@
-// Tema claro (padrão) ou escuro, guardado no navegador
 const CHAVE = "sigma-tema";
 const consulta = matchMedia("(prefers-color-scheme: dark)");
 

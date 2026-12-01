@@ -1,11 +1,9 @@
-// Diagrama de componentes (arquitetura física)
 import { criarUml, CORES } from "../uml.js";
 
 export function desenhar({ medir, versao }) {
   const u = criarUml(medir);
   const els = [...u.titulo(40, 20, `Diagrama de Componentes (${versao})`, "Navegador e Supabase pela Internet · sistema de cobranças externo")];
 
-  // Nó do navegador (caixa 3D)
   const no = (x, y, w, h, nome, o) => {
     const d = 18;
     els.push({ tipo: "ret", id: u.id("no"), x, y, w, h, fundo: o.fundo, cor: o.cor, opacidade: 60, aspereza: 0.8 });
@@ -35,13 +33,11 @@ export function desenhar({ medir, versao }) {
   usa([[560, 365], [640, 365]]);
   usa([[340, 690], [340, 825], [640, 825]], "sem credenciais", [460, 825]);
 
-  // Nuvem do Supabase
   const SX = 1080;
   no(SX, 150, 640, 760, "«cloud» Supabase", { fundo: CORES.zonaVerde, cor: CORES.tracoVerde, sub: "Projeto gratuito · HTTPS" });
   const auth = u.componente(SX + 40, 250, 260, 90, "Supabase Auth\n(e-mail e senha, JWT)", { fundo: CORES.amarelo, cor: "#e67700" });
   const rest = u.componente(SX + 340, 250, 260, 90, "PostgREST\n(API REST automática)", { fundo: CORES.amarelo, cor: "#e67700" });
   els.push(...auth.els, ...rest.els);
-  // banco (cilindro)
   const bx = SX + 90, by = 440, bw = 460, bh = 300;
   els.push({ tipo: "ret", id: "db-corpo", x: bx, y: by + 30, w: bw, h: bh - 30, fundo: CORES.teal, cor: "#0c8599", aspereza: 0.8 });
   els.push({ tipo: "elipse", id: "db-base", x: bx, y: by + bh - 30, w: bw, h: 60, fundo: CORES.teal, cor: "#0c8599", aspereza: 0.8 });
@@ -53,11 +49,9 @@ export function desenhar({ medir, versao }) {
   usa([[auth.cx, auth.base], [auth.cx, by + 20]], "", null, { tracejado: false });
   usa([[rest.cx, rest.base], [rest.cx, by + 20]], "SQL", [rest.cx + 26, (rest.base + by) / 2], { tracejado: false });
 
-  // Internet
   els.push(u.seta([[830, 670], [1000, 670], [1000, 295], [auth.x, 295]], { espessura: 2, cor: CORES.tracoAzul, rotulo: { texto: "login\nHTTPS", em: [1035, 480], tamanho: 14 } }));
   els.push(u.seta([[830, 620], [960, 620], [960, 220], [rest.cx, 220], [rest.cx, rest.y]], { espessura: 2, cor: CORES.tracoAzul, rotulo: { texto: "CRUD + rpc\nHTTPS", em: [915, 420], tamanho: 14 } }));
 
-  // Sistema de cobranças
   const cob = u.componente(SX + 60, 990, 520, 90, "«external» Sistema de Cobranças\nlê notificacoes_cobranca", { fundo: CORES.laranja, cor: CORES.tracoLaranja });
   els.push(...cob.els);
   usa([[cob.cx, cob.y], [cob.cx, by + bh + 30]], "«read»", [cob.cx + 40, cob.y - 50]);

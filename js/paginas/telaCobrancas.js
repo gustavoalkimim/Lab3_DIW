@@ -1,4 +1,3 @@
-// Secretaria: o que o Sistema de Matrículas enviou ao Sistema de Cobranças
 import { cabecalho, esc, vazio, carregando, selo, dataHora, plural, porId, $ } from "./ui.js";
 import { NotificacaoCobranca } from "../gestao/cobrancas.js";
 import { Curriculo } from "../gestao/curriculos.js";

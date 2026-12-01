@@ -1,6 +1,3 @@
-// Tira as prints das telas para o README (docs/prints), usando o modo demonstração.
-// Abre o site num Edge/Chrome sem janela, entra com cada papel e repete o fluxo principal.
-// Uso: npm run prints
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -12,7 +9,6 @@ const DESTINO = path.join(RAIZ, "docs", "prints");
 const espera = ms => new Promise(r => setTimeout(r, ms));
 
 const servidor = await servidorEstatico(RAIZ);
-// ?demo força o modo demonstração: as prints nunca mexem no banco real do Supabase
 const URL_SITE = `http://127.0.0.1:${servidor.address().port}/?demo`;
 const browser = await puppeteer.launch({ executablePath: navegador(), headless: true });
 fs.mkdirSync(DESTINO, { recursive: true });
@@ -58,7 +54,6 @@ try {
   await preparar();
   await print("01-login");
 
-  // Secretaria
   await entrar("secretaria@example.com");
   await print("02-secretaria-inicio");
   await ir("curriculos");
@@ -72,7 +67,6 @@ try {
   await print("06-secretaria-novo-aluno");
   await fecharModal();
 
-  // Aluno: pega a 60ª vaga, monta o semestre e confirma a inscrição
   await entrar("diego@example.com");
   await clicar('[data-matricular="3"][data-tipo="obrigatoria"]', 1800);
   await clicar('[data-matricular="4"][data-tipo="obrigatoria"]', 1800);
@@ -85,17 +79,14 @@ try {
   await ir("historico");
   await print("09-aluno-historico", { inteira: true });
 
-  // Aluna que encontra a turma lotada
   await entrar("elisa@example.com");
   await page.evaluate(() => document.querySelector('[data-matricular="3"]')?.closest(".cartao")?.scrollIntoView({ block: "center" }));
   await print("10-aluno-turma-lotada");
 
-  // Professor
   await entrar("bruno.lima@example.com");
   await clicar('[data-turma="4"]', 1500);
   await print("11-professor-turmas", { inteira: true });
 
-  // Secretaria: cobranças e encerramento do período
   await entrar("secretaria@example.com");
   await ir("curriculos");
   await clicar("#encerrar-periodo");
@@ -105,12 +96,10 @@ try {
   await ir("cobrancas");
   await print("12-secretaria-cobrancas");
 
-  // Aluno depois do encerramento: optativa promovida e cobrança de fechamento
   await entrar("diego@example.com");
   await ir("historico");
   await print("18-aluno-historico-encerrado", { inteira: true });
 
-  // Celular
   await preparar();
   await page.setViewport({ width: 390, height: 844, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   await page.reload(); await espera(600);
@@ -119,7 +108,6 @@ try {
   await page.$eval("#botao-menu", b => b.click()); await espera(600);
   await print("16-celular-menu");
 
-  // Tema escuro
   await preparar("escuro");
   await page.setViewport({ width: 1366, height: 860, deviceScaleFactor: 1 });
   await page.reload(); await espera(600);

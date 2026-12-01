@@ -1,6 +1,3 @@
-/* Estilos das telas do SIGMA */
-
-/* Marca na barra */
 .marca { display: flex; align-items: center; }
 .marca-logo { display: block; height: 38px; width: auto; }
 
@@ -16,7 +13,6 @@
   background: var(--cor-superficie-3); color: var(--cor-texto-2);
 }
 
-/* Login */
 .acesso { display: grid; gap: var(--esp-10); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
 .acesso-apresentacao { padding-top: var(--esp-2); }
 .acesso-logo { display: block; width: min(100%, 23rem); height: auto; margin: 0 0 var(--esp-8) -0.5rem; }
@@ -49,7 +45,6 @@
 .acesso-demo-item > .bi:last-child { color: var(--cor-texto-3); transition: transform var(--dur-2) var(--curva-saida); }
 .acesso-demo-item:hover > .bi:last-child { transform: translateX(3px); color: var(--cor-link); }
 
-/* Painéis e listas */
 .painel-destaque { border-top: 3px solid var(--orquidea-300); }
 .numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-3); margin: 0; }
 .numeros div { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-2); background: var(--ciano-50); }
@@ -73,12 +68,10 @@
 .cartao .acoes { justify-content: flex-start; margin-top: auto; }
 .cartao-marcado { border-color: var(--menta-300); background: linear-gradient(180deg, var(--menta-50), var(--papel-0) 60%); }
 
-/* Filtros */
 .filtros-linha { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .filtros-busca { max-width: 28rem; flex: 1 1 18rem; }
 .filtros-select { max-width: 18rem; flex: 0 1 16rem; }
 
-/* Abas de semestre */
 .semestres { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
 .semestre {
   display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-1);
@@ -90,7 +83,6 @@
 .semestre:hover { border-color: var(--cor-borda-controle); }
 .semestre.ativo { border-color: var(--cor-acao); background: var(--cor-acao-suave); box-shadow: inset 0 -3px 0 var(--cor-acao); }
 
-/* Barra de ocupação da turma: marca do mínimo (3) e limite (60) */
 .col-ocupacao { min-width: 9rem; }
 .ocupacao { display: grid; gap: var(--esp-1); }
 .ocupacao-numeros { font-size: var(--fs-sm); color: var(--cor-texto-3); font-variant-numeric: tabular-nums; }
@@ -102,7 +94,6 @@
 .ocupacao.lotada .ocupacao-barra span { background: var(--cor-erro); }
 .ocupacao.lotada .ocupacao-numeros strong { color: var(--cor-erro-texto); }
 
-/* Resumo da matrícula do aluno */
 .resumo-matricula { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-3); }
 .contador {
   display: grid; gap: var(--esp-1); padding: var(--esp-3) var(--esp-4);
@@ -142,21 +133,17 @@
   .lista-matriculas li { padding: var(--esp-3) var(--esp-4); }
 }
 
-/* Componentes do Bootstrap (card, badge, alert) com o visual do design system */
 .card.painel { --bs-card-bg: var(--painel-fundo); --bs-card-border-color: var(--painel-borda); --bs-card-border-radius: var(--raio-3); color: var(--cor-texto); }
 .card.painel:not(.cartao) { display: block; }
 .alert.aviso-bloco { margin-bottom: 0; border: 0; }
 .badge.selo { vertical-align: middle; }
 
-/* Tabela de currículos: ações numa linha só e nome do professor sem quebrar */
 .acoes-linha { flex-wrap: nowrap; }
 .col-professor { min-width: 8.5rem; }
 .motivo { color: var(--cor-texto-3); }
 
-/* Logos: versão azul no tema claro, versão clara no escuro */
 [data-bs-theme="dark"] .so-claro, [data-bs-theme="light"] .so-escuro { display: none !important; }
 
-/* Tema escuro: os pontos que usavam tons fixos do papel claro */
 [data-bs-theme="dark"] .barra { box-shadow: 0 6px 20px oklch(0% 0 0 / 0.3); }
 [data-bs-theme="dark"] .barra::after { opacity: 0.55; }
 [data-bs-theme="dark"] .barra .nav-link:hover { background: var(--grafite-800); }

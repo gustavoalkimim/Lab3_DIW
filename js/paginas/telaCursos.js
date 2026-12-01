@@ -1,4 +1,3 @@
-// Secretaria: CRUD de cursos (nome, número de créditos, disciplinas)
 import { $, cabecalho, esc, vazio, carregando, avisar, abrirModal, fecharModal, aoEnviar, confirmar, recarregar, campo, plural } from "./ui.js";
 import { Curso } from "../gestao/cursos.js";
 import { Disciplina } from "../gestao/disciplinas.js";

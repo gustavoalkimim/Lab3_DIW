@@ -1,4 +1,3 @@
-// Secretaria: gera o currículo do semestre, abre e encerra o período de matrículas
 import {
   $, cabecalho, selo, situacaoOferta, ocupacao, data, esc, vazio, carregando, avisar, abrirModal, fecharModal,
   aoEnviar, confirmar, recarregar, campo, opcoes, porId, plural, comBotao

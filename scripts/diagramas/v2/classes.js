@@ -1,4 +1,3 @@
-// Diagrama de classes v2 (corrigido após a revisão)
 import { criarUml, CORES } from "../uml.js";
 
 const est = t => ({ texto: t, estatico: true });
@@ -38,7 +37,6 @@ export function desenhar({ medir, versao }) {
       metodos: [est("+ listar(opcoes) : NotificacaoCobranca[]")] }
   };
 
-  // Linha 1: sessao (login) e Registro
   const sessao = add(u.classe(40, 110, { nome: "sessao", estereotipo: "«module» js/gestao/sessao.js", ...CINZA,
     atributos: ["- atual : Usuario [0..1]"],
     metodos: ["+ entrar(email, senha) : Usuario", "+ restaurar() : Usuario", "+ sair() : void", "+ usuarioAtual() : Usuario", "+ papel() : Papel"] }));
@@ -50,7 +48,6 @@ export function desenhar({ medir, versao }) {
     atributos: ["# id : int | uuid", est("+ TABELA : string"), est("+ CAMPOS : string[]"), est("+ MENSAGEM_DUPLICADO : string")],
     metodos: [est("+ listar(opcoes) : Registro[]"), est("+ buscar(id) : Registro"), "+ dados() : object", "+ validar() : void", "+ salvar() : Registro", "+ excluir() : void"] }));
 
-  // Linha 2: entidades persistidas
   const Y2 = 560, GAP = 95;
   const ordem = ["usuario", "curso", "disciplina", "oferta", "matricula", "curriculo", "notificacao"];
   const c = {};
@@ -61,12 +58,10 @@ export function desenhar({ medir, versao }) {
   for (const e of registro.els) { if (e.pontos) e.pontos = e.pontos.map(([a, b]) => [a + dxReg, b]); else e.x += dxReg; }
   registro.x += dxReg; registro.cx += dxReg;
 
-  // sessao → Usuario (usuário logado)
   els.push(u.linha([[sessao.cx, sessao.base], [sessao.cx, Y2]], { cor: CORES.traco, espessura: 1.5 }));
   els.push(u.texto(sessao.cx + 8, sessao.base + 4, "0..1", { cor: "#343a40" }));
   els.push(u.texto(sessao.cx + 8, Y2 - 24, "usuário logado", { tamanho: 14, cor: "#495057" }));
 
-  // Generalização Registro ← entidades (barramento)
   const bus = Y2 - 50;
   for (const k of ordem.slice(1)) els.push(u.linha([[c[k].cx, Y2], [c[k].cx, bus]], { cor: CORES.tracoSuave, espessura: 1.5 }));
   els.push(u.linha([[c.usuario.dir - 40, Y2], [c.usuario.dir - 40, bus]], { cor: CORES.tracoSuave, espessura: 1.5 }));
@@ -85,7 +80,6 @@ export function desenhar({ medir, versao }) {
   vizinhos(c.oferta, c.matricula, Y2 + 80, "1", "0..60", "recebe");
   vizinhos(c.curriculo, c.notificacao, Y2 + 80, "1", "0..*", "refere-se");
 
-  // Linha 3
   const baseLinha2 = Math.max(...ordem.map(k => c[k].base));
   const canal = baseLinha2 + 50;
   const Y3 = canal + 7 * 30 + 90;
@@ -104,7 +98,6 @@ export function desenhar({ medir, versao }) {
   els.push(u.linha([[Math.min(aluno.cx, c.usuario.cx), bus2], [secretaria.cx, bus2]], { cor: CORES.tracoSuave, espessura: 1.5 }));
   els.push(u.seta([[c.usuario.cx, bus2], [c.usuario.cx, c.usuario.base]], { fim: "triangle_outline", cor: CORES.tracoSuave, espessura: 1.5 }));
 
-  // Enumerações e tipos de dados
   const X0 = secretaria.dir + 110;
   const posicionar = (cls, dx, dy) => {
     for (const e of cls.els) { if (e.pontos) e.pontos = e.pontos.map(([a, b]) => [a + dx, b + dy]); else { e.x += dx; e.y += dy; } }
@@ -140,7 +133,6 @@ export function desenhar({ medir, versao }) {
     ex = t.dir + 50;
   }
 
-  // Associações longas pelo canal entre as linhas 2 e 3
   const via = (k, de, para, mDe, mPara, nome, o = {}) => {
     const yy = canal + k * 30;
     els.push(u.linha([[de[0], de[1]], [de[0], yy], [para[0], yy], [para[0], para[1]]], { cor: o.cor ?? CORES.traco, espessura: 1.5, tracejado: o.tracejado }));
@@ -162,7 +154,6 @@ export function desenhar({ medir, versao }) {
 
   els.push(u.seta([[em(c.notificacao, 0.75), sistema.y], [em(c.notificacao, 0.75), c.notificacao.base]], { tracejado: true, espessura: 1.5, cor: CORES.tracoLaranja, rotulo: { texto: "«cria»", em: [em(c.notificacao, 0.75) + 40, (sistema.y + c.notificacao.base) / 2], tamanho: 14 } }));
 
-  // Restrição do enunciado (OCL) ligada à associação Aluno–Matricula
   const nLimite = u.nota(registro.x + registro.w + 50, 110, "context Aluno inv (em cada currículo):\n  matriculas→select(ativa e obrigatoria)→size() ≤ 4\n  matriculas→select(ativa e optativa)→size() ≤ 2\ncontext Oferta inv: ocupadas ≤ vagas ≤ 60\ncontext Oferta inv: status = ativa implica ocupadas_final ≥ 3", { tamanho: 14 });
   els.push(...nLimite.els);
 

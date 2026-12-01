@@ -1,5 +1,3 @@
-// Base do modo demonstração. Espelha supabase/04_seed.sql (mesmas pessoas, disciplinas e matrículas).
-// Todos os dados são fictícios. Senha de todas as contas: senha123
 const SENHA = "senha123";
 
 const dia = deslocamento => {
@@ -69,8 +67,8 @@ export function criarBaseDemo() {
     [2, "CC101", "u-ana", "aberta"]
   ].map(([curriculo_id, codigo, professor_id, status], i) =>
     ({ id: i + 1, curriculo_id, disciplina_id: disc(codigo), professor_id, vagas: 60, status, ocupadas_final: null }));
-  ofertas[0].ocupadas_final = 3; // 2026/2 ES105, encerrada com 3 alunos
-  ofertas[1].ocupadas_final = 1; // 2026/2 ES108, cancelada com 1 aluno
+  ofertas[0].ocupadas_final = 3;
+  ofertas[1].ocupadas_final = 1;
   const oferta = (curriculoId, codigo) => ofertas.find(o => o.curriculo_id === curriculoId && o.disciplina_id === disc(codigo)).id;
 
   const matriculas = [];

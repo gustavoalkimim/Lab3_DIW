@@ -1,4 +1,3 @@
-// Diagrama de estados v2 (corrigido após a revisão): guardas, estados finais e a promoção da optativa
 import { criarUml, CORES } from "../uml.js";
 
 export function desenhar({ medir, versao }) {
@@ -18,7 +17,6 @@ export function desenhar({ medir, versao }) {
     { tipo: "texto", id: u.id("zona-classe"), x: 50, y: y + 42, texto: classe, tamanho: 15, cor: "#495057" }
   ];
 
-  // Currículo
   let y = 110;
   els.push(...zona(y, 300, "Currículo", "curriculos.status"));
   const yc = y + 130;
@@ -36,7 +34,6 @@ export function desenhar({ medir, versao }) {
   const nCur = u.nota(560, y + 18, "Enquanto aberto, a tela mostra situações derivadas da data:\n\"matrículas em breve\" (antes do início) e \"prazo terminou\" (depois do fim).", { tamanho: 14 });
   els.push(...nCur.els);
 
-  // Oferta
   y = 440;
   els.push(...zona(y, 320, "Oferta (disciplina no semestre)", "ofertas.status"));
   const yo = y + 160;
@@ -57,7 +54,6 @@ export function desenhar({ medir, versao }) {
   const n1 = u.nota(450, y + 15, "\"lotada\" não é um estado gravado:\né aberta com ocupadas = vagas (60)", { tamanho: 14 });
   els.push(...n1.els);
 
-  // Matrícula
   y = 790;
   els.push(...zona(y, 330, "Matrícula", "matriculas.status (e tipo)"));
   const ym = y + 170;
@@ -70,7 +66,6 @@ export function desenhar({ medir, versao }) {
   els.push(u.seta([[980, ym + 15], [500, ym + 15]], { rotulo: { texto: "matricular de novo [no período, oferta aberta, com vaga, limite 4 + 2]", em: [740, ym + 42], tamanho: 14 } }));
   els.push(u.seta([[1150, ym], [1450, ym]], { rotulo: { texto: "semestre encerrado", em: [1300, ym - 22], tamanho: 14 } }));
   els.push(u.seta([[415, ym + 30], [415, ym + 100], [1465, ym + 100], [1465, ym + 15]], { rotulo: { texto: "semestre encerrado (disciplina ativa)", em: [940, ym + 100], tamanho: 14 } }));
-  // Autotransição: optativa promovida
   els.push(u.seta([[360, ym - 30], [360, ym - 80], [470, ym - 80], [470, ym - 30]], { rotulo: { texto: "encerrarPeriodo() [uma obrigatória do aluno foi cancelada]\n/ tipo := obrigatoria, promovida := true", em: [600, ym - 104], tamanho: 14 } }));
 
   return els;

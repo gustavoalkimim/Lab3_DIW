@@ -1,6 +1,3 @@
-// Testa os scripts de supabase/ num PostgreSQL embutido (PGlite), sem precisar de conta no Supabase.
-// Cria um esqueleto do schema auth do Supabase, roda 01..04 e confere as regras e a RLS de cada papel.
-// Uso: npm run test:sql
 import { PGlite } from "@electric-sql/pglite";
 import { pgcrypto } from "@electric-sql/pglite/contrib/pgcrypto";
 import fs from "node:fs";
@@ -14,7 +11,6 @@ const q = async (t, p) => (await db.query(t, p)).rows;
 let falhas = 0;
 const ok = (cond, msg) => { console.log((cond ? "OK   " : "FALHA") + " " + msg); if (!cond) falhas++; };
 
-// Esqueleto do que o Supabase já traz pronto
 await sql(`
   create role anon nologin; create role authenticated nologin;
   create schema extensions; create extension pgcrypto schema extensions;
@@ -93,7 +89,6 @@ await como("elisa@example.com", async uid => {
 });
 
 await como("gabriela@example.com", async uid => {
-  // ES104 vai ser cancelada (2 alunos) e ES103 vai ocorrer: a optativa deve assumir o lugar da obrigatória
   ok(await tenta(inserir, [uid, es104, "obrigatoria"]) === null, "Gabriela: obrigatória em ES104");
   ok(await tenta(inserir, [uid, es103, "optativa"]) === null, "Gabriela: optativa em ES103");
 });

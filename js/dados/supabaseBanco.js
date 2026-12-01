@@ -1,13 +1,9 @@
-// Acesso ao Supabase (PostgreSQL + Auth) pela biblioteca supabase-js (vendor/supabase/supabase.js).
-// O supabase-js não lança exceção: toda resposta traz { data, error } e o erro é conferido aqui.
-
 let cliente = null;
 let clienteCadastro = null;
 
 export function conectar(url, chave) {
   if (!window.supabase?.createClient) throw new Error("Biblioteca supabase-js não carregada.");
   cliente = window.supabase.createClient(url, chave);
-  // Segundo cliente, sem guardar sessão: a secretaria cria contas sem perder o próprio login
   clienteCadastro = window.supabase.createClient(url, chave, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false, storageKey: "unimatricula-cadastro" }
   });
@@ -30,7 +26,7 @@ function traduzir(error) {
     case "23503": return "Não é possível concluir: há registros ligados a este.";
     case "23514": return "Os dados não atendem às regras do banco: " + msg;
     case "42501": return "Você não tem permissão para esta ação.";
-    case "P0001": return msg; // mensagem levantada pelos triggers (supabase/02_funcoes.sql)
+    case "P0001": return msg;
     default: return msg || "Erro inesperado no banco de dados.";
   }
 }
@@ -49,7 +45,7 @@ async function executar(consulta) {
   try {
     resposta = await consulta;
   } catch (erro) {
-    throw new Error(traduzir(erro)); // falha de rede
+    throw new Error(traduzir(erro));
   }
   return conferir(resposta);
 }
@@ -69,7 +65,6 @@ export const auth = {
   },
   async criarConta(email, senha) {
     const data = await executar(clienteCadastro.auth.signUp({ email: email.trim().toLowerCase(), password: senha }));
-    // Com e-mail repetido o Supabase devolve um usuário sem identidades (para não revelar quem existe)
     if (!data.user || data.user.identities?.length === 0) throw new Error("Este e-mail já está cadastrado.");
     await clienteCadastro.auth.signOut();
     return data.user.id;

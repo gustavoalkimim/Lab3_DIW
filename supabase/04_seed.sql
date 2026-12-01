@@ -1,7 +1,3 @@
--- 04 · Dados de demonstração (todos fictícios). Senha de todas as contas: senha123
--- Cria as contas direto em auth.users para não precisar cadastrar 70 pessoas à mão.
--- Pode rodar de novo: usuários existentes são reaproveitados e o resto usa "on conflict".
-
 create or replace function public.seed_usuario(
   p_email text, p_nome text, p_papel text, p_matricula text default null, p_curso text default null
 ) returns uuid
@@ -32,7 +28,6 @@ end;
 $$;
 revoke all on function public.seed_usuario(text, text, text, text, text) from public, anon, authenticated;
 
--- Cursos e disciplinas -----------------------------------------------------
 insert into public.cursos (nome, creditos) values
   ('Engenharia de Software', 240),
   ('Ciência da Computação', 240)
@@ -55,7 +50,6 @@ from (values
 join public.cursos c on c.nome = v.curso
 on conflict (codigo) do nothing;
 
--- Usuários -------------------------------------------------------------------
 select public.seed_usuario('secretaria@example.com', 'Sônia Teixeira', 'secretaria');
 select public.seed_usuario('ana.ribeiro@example.com', 'Ana Ribeiro', 'professor');
 select public.seed_usuario('bruno.lima@example.com', 'Bruno Lima', 'professor');
@@ -66,13 +60,11 @@ select public.seed_usuario('fabio@example.com', 'Fábio Nunes', 'aluno', '202600
 select public.seed_usuario('gabriela@example.com', 'Gabriela Rocha', 'aluno', '2026004', 'Engenharia de Software');
 select public.seed_usuario('hugo@example.com', 'Hugo Almeida', 'aluno', '2026005', 'Engenharia de Software');
 select public.seed_usuario('iara@example.com', 'Iara Mendes', 'aluno', '2026101', 'Ciência da Computação');
--- 59 alunos fictícios para demonstrar o limite de 60 vagas
 select public.seed_usuario(format('ficticio%s@example.com', lpad(n::text, 2, '0')),
                            format('Aluno Fictício %s', lpad(n::text, 2, '0')),
                            'aluno', (2026200 + n)::text, 'Engenharia de Software')
 from generate_series(1, 59) as n;
 
--- Currículos: um semestre encerrado (histórico) e um com o período aberto ------------
 insert into public.curriculos (semestre, inicio_matricula, fim_matricula, status) values
   ('2026/2', current_date - 200, current_date - 185, 'encerrado'),
   ('2027/1', current_date - 7, current_date + 14, 'aberto')
@@ -97,7 +89,6 @@ join public.disciplinas d on d.codigo = v.codigo
 join public.perfis p on p.email = v.email
 on conflict (curriculo_id, disciplina_id) do nothing;
 
--- Matrículas (o trigger de regras fica desligado só durante a carga do histórico) ----
 alter table public.matriculas disable trigger matriculas_validar;
 
 insert into public.matriculas (aluno_id, oferta_id, tipo, status)
@@ -132,14 +123,12 @@ on conflict (aluno_id, oferta_id) do nothing;
 
 alter table public.matriculas enable trigger matriculas_validar;
 
--- Cobrança do semestre anterior (o trigger calcula disciplinas e créditos)
 insert into public.notificacoes_cobranca (aluno_id, curriculo_id, tipo, total_creditos)
 select a.id, cu.id, 'inscricao', 0
 from public.perfis a, public.curriculos cu
 where a.email = 'diego@example.com' and cu.semestre = '2026/2'
   and not exists (select 1 from public.notificacoes_cobranca n where n.aluno_id = a.id and n.curriculo_id = cu.id);
 
--- Fechamento do semestre anterior: valor final enviado ao sistema de cobranças
 insert into public.notificacoes_cobranca (aluno_id, curriculo_id, tipo, total_creditos)
 select a.id, cu.id, 'fechamento', 0
 from public.perfis a, public.curriculos cu

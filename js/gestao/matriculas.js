@@ -6,20 +6,18 @@ import { tabela } from "../dados/banco.js";
 export class Matricula extends Registro {
   static TABELA = "matriculas";
   static CAMPOS = ["aluno_id", "oferta_id", "tipo", "status"];
-  // 4 disciplinas como 1ª opção (obrigatórias) + 2 alternativas (optativas) por semestre
   static LIMITES = { obrigatoria: 4, optativa: 2 };
 
   constructor(dados = {}) {
     super(dados);
     this.aluno_id = dados.aluno_id ?? null;
     this.oferta_id = dados.oferta_id ?? null;
-    this.tipo = dados.tipo ?? "obrigatoria"; // obrigatoria | optativa
-    this.status = dados.status ?? "ativa";   // ativa | cancelada
-    this.promovida = dados.promovida ?? false; // optativa que assumiu o lugar de uma obrigatória cancelada
+    this.tipo = dados.tipo ?? "obrigatoria";
+    this.status = dados.status ?? "ativa";
+    this.promovida = dados.promovida ?? false;
     this.criada_em = dados.criada_em ?? null;
   }
 
-  // Matrículas do aluno nas ofertas de um currículo
   static async doAluno(alunoId, curriculoId) {
     const ofertas = await tabela("ofertas").listar({ filtro: { curriculo_id: curriculoId } });
     if (!ofertas.length) return [];
@@ -52,7 +50,7 @@ export class Matricula extends Registro {
     const rotulo = tipo === "obrigatoria" ? "obrigatórias" : "optativas";
     exigir(Matricula.contar(minhas, tipo) < limite, `Limite atingido: no máximo ${limite} disciplinas ${rotulo} por semestre.`);
 
-    if (existente) { // reativa uma matrícula cancelada antes
+    if (existente) {
       existente.tipo = tipo;
       existente.status = "ativa";
       return existente.salvar();

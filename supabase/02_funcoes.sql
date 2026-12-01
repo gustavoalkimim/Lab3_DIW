@@ -1,21 +1,13 @@
--- 02 · Funções e triggers com as regras de negócio do enunciado.
--- O JavaScript (js/gestao) valida as mesmas regras para mostrar mensagens amigáveis;
--- aqui elas são reforçadas para que ninguém burle as regras chamando a API direto.
-
--- Papel do usuário logado. SECURITY DEFINER para ser usada dentro das políticas sem recursão de RLS.
 create or replace function public.papel_atual()
 returns text
 language sql stable security definer set search_path = public
 as $$ select papel from public.perfis where id = auth.uid() $$;
 
--- Data de hoje no fuso da universidade (o servidor do Supabase usa UTC)
 create or replace function public.hoje()
 returns date
 language sql stable
 as $$ select (now() at time zone 'America/Sao_Paulo')::date $$;
 
--- Vagas ocupadas por oferta. O aluno não enxerga as matrículas dos colegas (RLS),
--- então a contagem precisa vir desta função.
 create or replace function public.vagas_ocupadas()
 returns table (oferta_id bigint, ocupadas integer)
 language sql stable security definer set search_path = public
@@ -26,7 +18,6 @@ as $$
   group by m.oferta_id
 $$;
 
--- Regras da matrícula: período aberto, 60 vagas, 4 obrigatórias + 2 optativas, disciplina do curso do aluno.
 create or replace function public.validar_matricula()
 returns trigger
 language plpgsql security definer set search_path = public
@@ -40,7 +31,6 @@ declare
   v_curso      bigint;
   v_curso_disc bigint;
 begin
-  -- A secretaria pode corrigir matrículas, e o encerramento do período cancela/promove matrículas
   if public.papel_atual() = 'secretaria' or current_setting('unimatricula.encerrando', true) = 'sim' then
     return new;
   end if;
@@ -52,8 +42,6 @@ begin
     raise exception 'Só o encerramento do período promove uma optativa.';
   end if;
 
-  -- Trava a oferta (duas pessoas não pegam a 60ª vaga juntas) e o aluno
-  -- (duas requisições paralelas do mesmo aluno não passam do limite 4 + 2)
   select * into v_oferta from public.ofertas where id = new.oferta_id for update;
   perform 1 from public.perfis where id = new.aluno_id for update;
   select * into v_curriculo from public.curriculos where id = v_oferta.curriculo_id;
@@ -63,7 +51,6 @@ begin
     raise exception 'Fora do período de matrículas do semestre %.', v_curriculo.semestre;
   end if;
 
-  -- Cancelar (ativa → cancelada) só precisa do período aberto
   if new.status <> 'ativa' or (tg_op = 'UPDATE' and old.status = 'ativa' and old.tipo = new.tipo) then
     return new;
   end if;
@@ -108,7 +95,6 @@ create trigger matriculas_validar
   before insert or update on public.matriculas
   for each row execute function public.validar_matricula();
 
--- Oferta: o responsável precisa ser professor, e o status (ativa/cancelada) só muda pelo encerramento
 create or replace function public.validar_oferta()
 returns trigger
 language plpgsql security definer set search_path = public
@@ -130,8 +116,6 @@ create trigger ofertas_validar
   before insert or update on public.ofertas
   for each row execute function public.validar_oferta();
 
--- Notificação ao Sistema de Cobranças: o banco recalcula as disciplinas e o total de créditos
--- a partir das matrículas ativas, para o valor cobrado não depender do que o navegador enviou.
 create or replace function public.preencher_notificacao()
 returns trigger
 language plpgsql security definer set search_path = public
@@ -149,7 +133,6 @@ begin
   join public.disciplinas d on d.id = o.disciplina_id
   where m.aluno_id = new.aluno_id and o.curriculo_id = new.curriculo_id and m.status = 'ativa';
 
-  -- Regras para o aluno: só no período, "inscricao" uma vez e depois "atualizacao"
   if public.papel_atual() = 'aluno' then
     select * into v_curriculo from public.curriculos where id = new.curriculo_id;
     if v_curriculo.status <> 'aberto'
@@ -181,12 +164,6 @@ create trigger notificacoes_preencher
   before insert on public.notificacoes_cobranca
   for each row execute function public.preencher_notificacao();
 
--- Encerramento do período, tudo numa transação:
---   1. o currículo passa a "encerrado" (se for antes do prazo, o fim é antecipado para hoje);
---   2. disciplina com pelo menos 3 alunos fica "ativa"; com menos, "cancelada" (guarda quantos havia);
---   3. as matrículas das disciplinas canceladas são canceladas;
---   4. para cada obrigatória perdida, uma optativa do aluno assume o lugar (1ª opção → alternativa);
---   5. o sistema de cobranças recebe a notificação de "fechamento" de cada aluno com o valor final.
 create or replace function public.encerrar_periodo(p_curriculo bigint)
 returns json
 language plpgsql security definer set search_path = public

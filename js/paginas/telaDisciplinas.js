@@ -1,4 +1,3 @@
-// Secretaria: CRUD de disciplinas
 import { $, cabecalho, esc, vazio, carregando, avisar, abrirModal, fecharModal, aoEnviar, confirmar, recarregar, campo, opcoes, porId } from "./ui.js";
 import { Disciplina } from "../gestao/disciplinas.js";
 import { Curso } from "../gestao/cursos.js";

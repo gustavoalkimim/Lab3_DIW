@@ -1,5 +1,3 @@
-// Diagrama de componentes v2 (corrigido após a revisão): só componentes e interfaces
-// Interface fornecida = linha + círculo (pirulito); interface requerida = seta tracejada «use» até o círculo.
 import { criarUml, CORES } from "../uml.js";
 
 export function desenhar({ medir, versao }) {
@@ -11,7 +9,6 @@ export function desenhar({ medir, versao }) {
     els.push(u.texto(x + 16, y + 10, nome, { tamanho: 17, cor }));
   };
   const comp = (x, y, w, h, texto, cor) => { const c = u.componente(x, y, w, h, texto, cor); els.push(...c.els); return c; };
-  // Pirulito: círculo da interface + linha até o componente que a fornece
   const interface_ = (cx, cy, de, rotulo, pos) => {
     els.push(u.linha([de, [cx, cy]], { cor: CORES.traco, espessura: 1.5 }));
     els.push({ tipo: "elipse", id: u.id("if"), x: cx - 11, y: cy - 11, w: 22, h: 22, fundo: "#ffffff", cor: CORES.traco, espessura: 2, aspereza: 0 });
@@ -23,7 +20,6 @@ export function desenhar({ medir, versao }) {
   const VERDE = { fundo: CORES.verde, cor: CORES.tracoVerde }, TEAL = { fundo: CORES.teal, cor: "#0c8599" };
   const AMARELO = { fundo: CORES.amarelo, cor: "#e67700" }, ROSA = { fundo: CORES.rosa, cor: "#a61e4d" };
 
-  // Executa no navegador
   fronteira(40, 130, 880, 920, "executa no navegador (secretaria, aluno, professor)", CORES.tracoAzul);
   const paginas = comp(100, 180, 380, 90, "js/paginas\nconstrução dinâmica das páginas", ROXO);
   const gestao = comp(100, 380, 380, 90, "js/gestao\nregras de negócio (classes)", AZUL);
@@ -46,7 +42,6 @@ export function desenhar({ medir, versao }) {
   interface_(470, 980, [470, 1030], "Web Storage\n(do navegador)", [490, 960]);
   usa([[local.dir, 980], [458, 980]]);
 
-  // Supabase (nuvem)
   fronteira(1060, 130, 770, 800, "Supabase (nuvem, HTTPS)", CORES.tracoVerde);
   const auth = comp(1170, 190, 230, 100, "Supabase Auth\ne-mail e senha, JWT", AMARELO);
   const rest = comp(1170, 330, 230, 100, "PostgREST\nAPI REST automática", AMARELO);
@@ -55,7 +50,6 @@ export function desenhar({ medir, versao }) {
   usa([[sdk.dir, 815], [950, 815], [950, 240], [1088, 240]]);
   usa([[sdk.dir, 855], [990, 855], [990, 380], [1088, 380]]);
 
-  // PostgreSQL (cilindro)
   const bx = 1500, by = 190, bw = 290, bh = 520;
   els.push({ tipo: "ret", id: "db-corpo", x: bx, y: by + 30, w: bw, h: bh - 30, fundo: CORES.teal, cor: "#0c8599", aspereza: 0.8 });
   els.push({ tipo: "elipse", id: "db-base", x: bx, y: by + bh - 30, w: bw, h: 60, fundo: CORES.teal, cor: "#0c8599", aspereza: 0.8 });
@@ -67,7 +61,6 @@ export function desenhar({ medir, versao }) {
   usa([[auth.dir, 240], [1450, 302]]);
   usa([[rest.dir, 380], [1450, 318]]);
 
-  // Sistema de cobranças (externo)
   interface_(1420, 1010, [bx + bw / 2, by + bh + 30], "notificacoes_cobranca\n(INSERT)", [1440, 1000]);
   const cob = comp(1180, 1090, 480, 90, "«external» Sistema de Cobranças\n(simulado no protótipo)", { fundo: CORES.laranja, cor: CORES.tracoLaranja });
   usa([[1420, cob.y], [1420, 1022]]);

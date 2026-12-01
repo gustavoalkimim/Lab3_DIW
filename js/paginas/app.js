@@ -1,4 +1,3 @@
-// Construção dinâmica das páginas: escolhe a tela pelo hash da URL e pelo papel do usuário logado
 import { $, esc, falha } from "./ui.js";
 import { restaurar, usuarioAtual, papel, sair, modoDemonstracao, restaurarDadosDemo } from "../gestao/sessao.js";
 import { seletorTema, ligarSeletor } from "./tema.js";

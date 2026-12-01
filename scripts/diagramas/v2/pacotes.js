@@ -1,11 +1,9 @@
-// Diagrama de pacotes (visão lógica): cada pacote é uma pasta real do projeto
 import { criarUml, CORES } from "../uml.js";
 
 export function desenhar({ medir, versao }) {
   const u = criarUml(medir);
   const els = [...u.titulo(40, 20, `Diagrama de Pacotes · Visão Lógica (${versao})`, "Cada pacote é uma pasta do projeto · seta tracejada: quem usa aponta para quem é usado")];
 
-  // Pacote com a lista de arquivos em colunas
   const pacoteArquivos = (x, y, w, nome, descricao, arquivos, colunas, o = {}) => {
     const linhas = Math.ceil(arquivos.length / colunas);
     const h = 34 + 50 + linhas * 24 + 22;
@@ -46,7 +44,6 @@ export function desenhar({ medir, versao }) {
     ["01_tabelas.sql", "02_funcoes.sql (triggers, encerrar_periodo)", "03_politicas.sql (RLS)", "04_seed.sql (dados fictícios)"], 1, LARANJA);
   els.push(u.texto(XD, sql.base + 12, "O serviço Supabase em execução (Auth, PostgREST, PostgreSQL)\naparece no diagrama de componentes.", { tamanho: 14, cor: "#495057" }));
 
-  // Dependências
   const dep = (pontos, texto, em) => els.push(u.seta(pontos, { tracejado: true, espessura: 1.5, cor: CORES.traco, rotulo: { texto, em, tamanho: 14 } }));
   dep([[X + 300, pagina.base], [X + 300, paginas.y]], "«import» app.js", [X + 300, (pagina.base + paginas.y) / 2]);
   dep([[X + 300, paginas.base], [X + 300, gestao.y]], "«use» regras", [X + 300, (paginas.base + gestao.y) / 2]);

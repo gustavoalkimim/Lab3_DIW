@@ -1,4 +1,3 @@
-// Peças de interface reaproveitadas por todas as telas (Bootstrap 5)
 export const $ = (seletor, raiz = document) => raiz.querySelector(seletor);
 export const $$ = (seletor, raiz = document) => [...raiz.querySelectorAll(seletor)];
 
@@ -9,29 +8,24 @@ export const dataHora = iso => iso ? new Date(iso).toLocaleString("pt-BR", { dat
 export const plural = (n, um, varios) => `${n} ${n === 1 ? um : varios}`;
 
 const SELOS = {
-  // situação do currículo / período
   planejado: ["Planejado", "neutro", "pencil-square"],
   aguardando: ["Matrículas em breve", "info", "calendar-event"],
   aberto: ["Matrículas abertas", "sucesso", "door-open"],
   prazo_esgotado: ["Prazo terminou", "aviso", "hourglass-bottom"],
   encerrado: ["Encerrado", "neutro", "lock"],
-  // oferta
   aberta: ["Recebendo matrículas", "info", "person-plus"],
   lotada: ["Lotada", "aviso", "people-fill"],
   abaixo: ["Abaixo de 3 alunos", "aviso", "exclamation-triangle"],
   ativa: ["Ativa", "sucesso", "check2-circle"],
   cancelada: ["Cancelada", "erro", "x-octagon"],
-  // matrícula e tipo
   matricula_ativa: ["Matriculado", "sucesso", "check2-circle"],
   matricula_cancelada: ["Cancelada", "neutro", "slash-circle"],
   obrigatoria: ["Obrigatória", "destaque", "1-circle"],
   optativa: ["Optativa", "info", "shuffle"],
-  // cobrança
   inscricao: ["Inscrição", "info", "send"],
   atualizacao: ["Atualização", "aviso", "arrow-repeat"],
   fechamento: ["Fechamento", "sucesso", "receipt-cutoff"],
   promovida: ["Assumiu a vaga de obrigatória", "info", "arrow-up-circle"],
-  // papéis
   secretaria: ["Secretaria", "destaque", "building"],
   aluno: ["Aluno", "info", "mortarboard"],
   professor: ["Professor", "sucesso", "person-video3"]
@@ -42,10 +36,8 @@ export function selo(chave, textoAlternativo = null) {
   return `<span class="badge selo selo-${tom}"><i class="bi bi-${icone}" aria-hidden="true"></i>${esc(textoAlternativo ?? texto)}</span>`;
 }
 
-// Situação visível da oferta: "aberta" vira "lotada" quando chega a 60
 export const situacaoOferta = oferta => oferta.status === "aberta" && oferta.estaLotada() ? "lotada" : oferta.status;
 
-// Barra de ocupação da turma (mínimo de 3 para ocorrer, máximo de vagas)
 export function ocupacao(oferta, minimo = 3) {
   const pct = Math.min(100, Math.round((oferta.ocupadas / oferta.vagas) * 100));
   const tom = oferta.estaLotada() ? "lotada" : oferta.ocupadas < minimo ? "abaixo" : "ok";
@@ -102,7 +94,6 @@ export function erroNoModal(mensagem) {
   if (mensagem) el.scrollIntoView({ block: "nearest" });
 }
 
-// Envio de formulário: valida, mostra "Salvando…", só dá sucesso depois da resposta e preserva os campos no erro
 export function aoEnviar(form, acao, textoCarregando = "Salvando…") {
   form.addEventListener("submit", async evento => {
     evento.preventDefault();
@@ -124,7 +115,6 @@ export function aoEnviar(form, acao, textoCarregando = "Salvando…") {
   });
 }
 
-// Atenção: "mensagem" é HTML; quem chama deve escapar com esc() todo texto vindo do usuário ou do banco.
 export function confirmar({ titulo, mensagem, botao = "Confirmar", cor = "danger", voltar = "Voltar" }, acao) {
   abrirModal(titulo, `<div class="mb-4">${mensagem}</div>
     <form id="form-confirmar" class="d-flex justify-content-end gap-2" novalidate>
@@ -134,7 +124,6 @@ export function confirmar({ titulo, mensagem, botao = "Confirmar", cor = "danger
   aoEnviar($("#form-confirmar"), acao, "Aguarde…");
 }
 
-// Ação de botão fora de formulário (matricular, cancelar…): trava o botão até a resposta
 export async function comBotao(botao, acao) {
   const original = botao.innerHTML;
   botao.disabled = true;
@@ -169,7 +158,6 @@ export const opcoes = (itens, selecionado, rotulo = i => i.nome, vazioTexto = "S
   `<option value="">${esc(vazioTexto)}</option>` + itens.map(i =>
     `<option value="${esc(i.id)}" ${String(i.id) === String(selecionado ?? "") ? "selected" : ""}>${esc(rotulo(i))}</option>`).join("");
 
-// Campo de formulário Bootstrap com label ligada e mensagem de erro
 export const campo = ({ id, rotulo, tipo = "text", valor = "", attrs = "", ajuda = "", erro = "Preencha este campo.", col = "col-12" }) => `
   <div class="${col}">
     <label class="form-label" for="${id}">${esc(rotulo)}</label>

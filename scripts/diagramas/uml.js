@@ -1,4 +1,3 @@
-// Peças de UML desenhadas com formas do Excalidraw (usadas pelas descrições dos diagramas)
 export const CORES = {
   azul: "#a5d8ff", verde: "#b2f2bb", laranja: "#ffd8a8", roxo: "#d0bfff", amarelo: "#fff3bf",
   vermelho: "#ffc9c9", teal: "#c3fae8", cinza: "#e9ecef", rosa: "#eebefa",
@@ -16,7 +15,6 @@ export function criarUml(medir) {
     return els;
   };
 
-  // Boneco de ator (cx = centro, y = topo da cabeça); devolve os pontos de ligação
   const ator = (cx, y, nome, o = {}) => {
     const cor = o.cor ?? CORES.traco;
     const els = [
@@ -35,7 +33,6 @@ export function criarUml(medir) {
     return { els, cx, topo: y, base: yTexto + 24, esq: cx - 34, dir: cx + 34, meio: y + 52 };
   };
 
-  // Caso de uso (elipse) centrado em (cx, cy)
   const caso = (cx, cy, texto, o = {}) => {
     const tam = o.tamanho ?? 16;
     const m = medir(texto, tam);
@@ -45,7 +42,6 @@ export function criarUml(medir) {
     return { els: [el], cx, cy, w, h, esq: cx - w / 2, dir: cx + w / 2, topo: cy - h / 2, base: cy + h / 2 };
   };
 
-  // Classe UML com três compartimentos. Membros: string ou { texto, estatico }
   const classe = (x, y, { nome, estereotipo, atributos = [], metodos = [], fundo = CORES.azul, cor = CORES.tracoAzul, largura = 0 }) => {
     const TAM = 15, LINHA = 21, PAD = 10;
     const textos = [nome, estereotipo || "", ...[...atributos, ...metodos].map(m => (typeof m === "string" ? m : m.texto))];
@@ -64,7 +60,7 @@ export function criarUml(medir) {
     const membro = (m, yy) => {
       const texto = typeof m === "string" ? m : m.texto;
       els.push({ tipo: "texto", id: id("membro"), x: x + PAD, y: yy, texto, tamanho: TAM });
-      if (m.estatico) { // UML: membro estático é sublinhado
+      if (m.estatico) {
         const largura = medir(texto, TAM).largura;
         els.push({ tipo: "linha", id: id("sub"), pontos: [[x + PAD, yy + TAM + 3], [x + PAD + largura, yy + TAM + 3]], espessura: 1, aspereza: 0 });
       }
@@ -74,7 +70,6 @@ export function criarUml(medir) {
     return { els, x, y, w, h, cx: x + w / 2, cy: y + h / 2, dir: x + w, base: y + h };
   };
 
-  // Enumeração (classe com um só compartimento)
   const enumeracao = (x, y, nome, valores, o = {}) => {
     const c = classe(x, y, { nome, estereotipo: "«enumeration»", atributos: valores, metodos: [], fundo: o.fundo ?? CORES.amarelo, cor: o.cor ?? "#e67700" });
     c.els.splice(c.els.findIndex(e => e.id.startsWith("div")), 1);
@@ -82,7 +77,6 @@ export function criarUml(medir) {
     return c;
   };
 
-  // Pacote UML (pasta com aba)
   const pacote = (x, y, w, h, nome, o = {}) => {
     const cor = o.cor ?? CORES.tracoRoxo;
     const mAba = medir(nome, 18);
@@ -96,7 +90,6 @@ export function criarUml(medir) {
     };
   };
 
-  // Componente UML (retângulo com o ícone de componente no canto)
   const componente = (x, y, w, h, texto, o = {}) => {
     const cor = o.cor ?? CORES.tracoAzul;
     const ix = x + w - 34, iy = y + 10;
@@ -111,7 +104,6 @@ export function criarUml(medir) {
     };
   };
 
-  // Nota UML (amarela, com canto dobrado)
   const nota = (x, y, texto, o = {}) => {
     const tam = o.tamanho ?? 15;
     const m = medir(texto, tam);
@@ -133,7 +125,6 @@ export function criarUml(medir) {
   return { id, titulo, ator, caso, classe, enumeracao, pacote, componente, nota, seta, linha, texto };
 }
 
-// Desloca uma lista de elementos (útil para abrir espaço para o título)
 export function deslocar(els, dx, dy) {
   for (const e of els) {
     if (e.pontos) e.pontos = e.pontos.map(([x, y]) => [x + dx, y + dy]);

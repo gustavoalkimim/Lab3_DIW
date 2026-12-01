@@ -1,7 +1,3 @@
-// Gera os diagramas UML no Excalidraw: arquivo .excalidraw (abre e edita em excalidraw.com), .svg e .png.
-// As descrições ficam em scripts/diagramas/*.js; o desenho é feito pela biblioteca do Excalidraw
-// dentro de um navegador sem janela (Edge ou Chrome já instalados, via puppeteer-core).
-// Uso: npm run diagramas -- v1   (ou v2)
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";

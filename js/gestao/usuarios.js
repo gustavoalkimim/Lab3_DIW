@@ -8,7 +8,6 @@ import { SistemaCobrancas } from "./cobrancas.js";
 export const PAPEIS = { secretaria: "Secretaria", aluno: "Aluno", professor: "Professor" };
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
-// Usuário do sistema (tabela perfis). O login e a senha ficam no Supabase Auth.
 export class Usuario extends Registro {
   static TABELA = "perfis";
   static CAMPOS = ["nome", "email", "papel", "matricula", "curso_id"];
@@ -24,7 +23,6 @@ export class Usuario extends Registro {
     this.curso_id = dados.curso_id ?? null;
   }
 
-  // Cria o objeto da subclasse certa a partir do papel
   static criar(dados) {
     const Classe = { aluno: Aluno, professor: Professor, secretaria: Secretaria }[dados?.papel];
     exigir(Classe, "Papel de usuário inválido.");
@@ -41,7 +39,6 @@ export class Usuario extends Registro {
     return linha ? Usuario.criar(linha) : null;
   }
 
-  // Cadastro feito pela secretaria: cria a conta no Supabase Auth e depois o perfil
   static async cadastrar(dados, senha) {
     const usuario = Usuario.criar(dados);
     usuario.validar();
@@ -99,7 +96,6 @@ export class Aluno extends Usuario {
     return matricula.cancelar(curriculo);
   }
 
-  // Após se inscrever, o Sistema de Cobranças é notificado
   confirmarInscricao(curriculo) {
     return SistemaCobrancas.notificar(this, curriculo);
   }
@@ -124,7 +120,6 @@ export class Professor extends Usuario {
     return Oferta.listar({ filtro: { professor_id: this.id } });
   }
 
-  // Alunos matriculados em uma disciplina que o professor leciona
   alunosDaOferta(oferta) {
     exigir(String(oferta.professor_id) === String(this.id), "Esta disciplina é de outro professor.");
     return oferta.alunos();

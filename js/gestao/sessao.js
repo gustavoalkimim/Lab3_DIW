@@ -1,4 +1,3 @@
-// Sessão do usuário logado (Supabase Auth + perfil com o papel)
 import { auth, MODO_DEMO, CONTAS_DE_TESTE, restaurarDemo } from "../dados/banco.js";
 import { Usuario } from "./usuarios.js";
 

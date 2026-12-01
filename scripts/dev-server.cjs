@@ -1,6 +1,4 @@
 "use strict";
-// Servidor estático do SIGMA (porta 5530) com recarga automática ao salvar arquivos.
-// O banco e a autenticação ficam no Supabase; sem chaves em js/dados/config.js o site roda em modo demonstração.
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");

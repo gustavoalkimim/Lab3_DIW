@@ -26,7 +26,6 @@
 
 html { scroll-padding-top: 5rem; }
 body {
-  /* papel claro com luz de ciano à esquerda, lilás à direita e menta embaixo */
   background:
     radial-gradient(60rem 36rem at -10% -8%, oklch(95% 0.04 210 / 0.9), transparent 70%),
     radial-gradient(52rem 34rem at 112% 4%, oklch(95.5% 0.035 330 / 0.85), transparent 70%),
@@ -94,7 +93,6 @@ input, textarea { caret-color: var(--orquidea-700); }
   :focus-visible { outline: 2px solid Highlight; outline-offset: 3px; }
 }
 
-/* Tema escuro: fundo grafite liso (sem manchas de cor), seleção e cursor em lilás */
 [data-bs-theme="dark"] body { background: var(--cor-fundo); }
 [data-bs-theme="dark"] ::selection { background: oklch(40% 0.08 330); color: oklch(97% 0.005 300); }
 [data-bs-theme="dark"] { scrollbar-color: var(--grafite-600) var(--grafite-950); }

@@ -1,5 +1,4 @@
 "use strict";
-// Copia as bibliotecas instaladas pelo npm para vendor/ (o site funciona sem internet e sem build)
 const fs = require("node:fs");
 const path = require("node:path");
 
