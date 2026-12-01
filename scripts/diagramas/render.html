@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="pt-BR">
+<head><meta charset="utf-8"><title>Gerador de diagramas</title></head>
+<body>
+<script type="module">
+  import { carregarFontes, medir, montar, exportar } from "./montar.js";
+  await carregarFontes();
+  window.gerar = async (nome, versao) => {
+    const modulo = await import(`./${versao}/${nome}.js?${Date.now()}`);
+    const elementos = montar(modulo.desenhar({ medir, versao }));
+    const { svg, png } = await exportar(elementos);
+    return { elementos, svg, png };
+  };
+  window.pronto = true;
+</script>
+</body>
+</html>
