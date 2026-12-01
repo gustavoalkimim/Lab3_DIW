@@ -1,0 +1,26 @@
+{
+  "name": "sigma-sistema-de-matriculas",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Sistema de Matrículas - DIW Laboratório 03 (PUC Minas)",
+  "scripts": {
+    "start": "node scripts/dev-server.cjs",
+    "vendor": "node scripts/copiar-vendor.cjs",
+    "test:sql": "node scripts/testar-sql.mjs",
+    "diagramas": "node scripts/gerar-diagramas.mjs",
+    "prints": "node scripts/gerar-prints.mjs"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "2.49.4",
+    "bootstrap": "5.3.3",
+    "bootstrap-icons": "1.11.3"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "0.6.1",
+    "@excalidraw/utils": "0.1.9",
+    "puppeteer-core": "25.19.0"
+  }
+}

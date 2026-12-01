@@ -1,0 +1,132 @@
+@font-face { font-family: "Barlow"; font-weight: 400; font-display: swap; src: url("../vendor/fonts/barlow-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/barlow-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/barlow-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/barlow-latin-700-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 500; font-display: swap; src: url("../vendor/fonts/barlow-semi-condensed-latin-500-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 600; font-display: swap; src: url("../vendor/fonts/barlow-semi-condensed-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family: "Barlow Semi Condensed"; font-weight: 700; font-display: swap; src: url("../vendor/fonts/barlow-semi-condensed-latin-700-normal.woff2") format("woff2"); }
+
+/* SIGMA · tokens do design system em 3 camadas: primitivos, semânticos e componentes.
+   Mundo visual: papel claro com toques de ciano, lilás-rosado e verde-menta; a tinta (texto)
+   é o azul da marca escurecido. Só tema claro. */
+:root {
+  /* tinta: o azul da logo, do mais escuro (texto) ao mais claro */
+  --tinta-950: oklch(24% 0.05 258);
+  --tinta-800: oklch(33% 0.07 257);
+  --tinta-700: oklch(40% 0.1 256);
+  --tinta-600: oklch(46% 0.13 255);   /* azul da marca */
+  --tinta-500: oklch(52% 0.05 255);
+  --tinta-400: oklch(64% 0.035 255);
+
+  --ciano-50: oklch(97.5% 0.018 210);
+  --ciano-100: oklch(94.5% 0.04 210);
+  --ciano-200: oklch(89% 0.07 210);
+  --ciano-300: oklch(82% 0.1 210);
+  --ciano-400: oklch(76% 0.12 212);
+  --ciano-500: oklch(70% 0.12 214);
+  --ciano-700: oklch(46% 0.09 218);
+
+  --orquidea-50: oklch(97.5% 0.015 330);
+  --orquidea-100: oklch(94.5% 0.035 330);
+  --orquidea-200: oklch(89% 0.07 330);
+  --orquidea-300: oklch(81% 0.11 330);
+  --orquidea-400: oklch(73% 0.14 330);
+  --orquidea-700: oklch(47% 0.15 330);
+
+  --menta-50: oklch(97.5% 0.025 160);
+  --menta-100: oklch(94.5% 0.05 160);
+  --menta-200: oklch(89% 0.09 158);
+  --menta-300: oklch(83% 0.12 158);
+  --menta-700: oklch(44% 0.1 160);
+  --menta-800: oklch(37% 0.08 160);
+
+  --sol-50: oklch(97.5% 0.035 95);
+  --sol-200: oklch(91% 0.1 95);
+  --sol-500: oklch(80% 0.14 90);
+  --sol-800: oklch(44% 0.09 80);
+
+  --rosa-50: oklch(97% 0.018 15);
+  --rosa-200: oklch(89% 0.06 15);
+  --rosa-500: oklch(63% 0.17 18);
+  --rosa-700: oklch(50% 0.17 20);
+  --rosa-800: oklch(43% 0.14 20);
+
+  --papel-0: oklch(100% 0 0);
+  --papel-50: oklch(98.6% 0.005 250);
+  --papel-100: oklch(96.6% 0.008 250);
+  --papel-200: oklch(93% 0.012 250);
+  --papel-300: oklch(88% 0.016 252);
+  --papel-400: oklch(78% 0.02 254);
+
+  --esp-1: 0.25rem;    --esp-2: 0.5rem;     --esp-3: 0.75rem;    --esp-4: 1rem;       --esp-5: 1.25rem;    --esp-6: 1.5rem;     --esp-8: 2rem;       --esp-10: 2.5rem;    --esp-12: 3rem;      --esp-16: 4rem;
+  --raio-1: 6px;       --raio-2: 10px;      --raio-3: 14px;      --raio-pilula: 999px;
+
+  --fonte-titulo: "Barlow Semi Condensed", "Barlow", system-ui, sans-serif;
+  --fonte-texto: "Barlow", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --fs-xs: 0.75rem;      --fs-sm: 0.875rem;     --fs-base: 1rem;       --fs-md: 1.125rem;     --fs-lg: 1.375rem;     --fs-xl: 1.75rem;      --fs-2xl: 2.25rem;     --fs-3xl: clamp(2.25rem, 1.6rem + 2.6vw, 3.25rem);   --lh-apertado: 1.1;
+  --lh-titulo: 1.2;
+  --lh-texto: 1.5;
+
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 360ms;
+  --curva-saida: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --z-barra: 1030;
+
+  /* Semânticos */
+  color-scheme: light;
+  --cor-fundo: var(--papel-50);
+  --cor-superficie: var(--papel-0);
+  --cor-superficie-2: var(--papel-50);
+  --cor-superficie-3: var(--papel-100);
+  --cor-barra: var(--papel-0);
+  --cor-barra-texto: var(--tinta-950);
+  --cor-barra-texto-2: var(--tinta-500);
+  --cor-texto: var(--tinta-950);
+  --cor-texto-2: var(--tinta-800);
+  --cor-texto-3: var(--tinta-500);
+  --cor-borda: var(--papel-200);
+  --cor-borda-forte: var(--papel-300);
+  --cor-borda-controle: var(--papel-400);
+  --cor-acao: var(--ciano-400);
+  --cor-acao-hover: var(--ciano-500);
+  --cor-acao-press: var(--ciano-500);
+  --cor-acao-texto: var(--tinta-950);
+  --cor-acao-suave: var(--ciano-50);
+  --cor-link: var(--tinta-600);
+  --cor-foco: var(--orquidea-400);
+  --cor-acento: var(--orquidea-400);
+  --cor-destaque: var(--orquidea-100);
+  --cor-destaque-texto: var(--orquidea-700);
+  --cor-sucesso: var(--menta-300);
+  --cor-sucesso-fundo: var(--menta-100);
+  --cor-sucesso-texto: var(--menta-800);
+  --cor-aviso: var(--sol-500);
+  --cor-aviso-fundo: var(--sol-50);
+  --cor-aviso-texto: var(--sol-800);
+  --cor-erro: var(--rosa-500);
+  --cor-erro-fundo: var(--rosa-50);
+  --cor-erro-texto: var(--rosa-800);
+  --cor-info: var(--ciano-400);
+  --cor-info-fundo: var(--ciano-50);
+  --cor-info-texto: var(--ciano-700);
+  --cor-neutro-fundo: var(--papel-100);
+  --cor-neutro-texto: var(--tinta-500);
+  --sombra-1: 0 1px 2px oklch(30% 0.01 255 / 0.06), 0 4px 14px oklch(30% 0.01 255 / 0.05);
+  --sombra-2: 0 16px 40px oklch(30% 0.01 255 / 0.14), 0 2px 8px oklch(30% 0.01 255 / 0.06);
+
+  /* Componentes */
+  --botao-primario-fundo: var(--cor-acao);
+  --botao-primario-fundo-hover: var(--cor-acao-hover);
+  --botao-primario-fundo-press: var(--cor-acao-press);
+  --botao-primario-texto: var(--cor-acao-texto);
+  --botao-secundario-borda: var(--cor-borda-forte);
+  --botao-secundario-texto: var(--cor-texto);
+  --campo-fundo: var(--papel-0);
+  --campo-borda: var(--papel-300);
+  --campo-texto: var(--cor-texto);
+  --painel-fundo: var(--papel-0);
+  --painel-borda: var(--papel-200);
+  --anel-foco: 0 0 0 2px var(--papel-0), 0 0 0 4px var(--cor-foco);
+}

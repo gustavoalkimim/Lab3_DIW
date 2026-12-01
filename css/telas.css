@@ -1,0 +1,154 @@
+/* Estilos das telas do SIGMA */
+
+/* Marca na barra */
+.marca { display: flex; align-items: center; }
+.marca-logo { display: block; height: 38px; width: auto; }
+
+.texto-3 { color: var(--cor-texto-3); }
+.icone-sucesso { color: var(--cor-sucesso); }
+.codigo { display: block; font: 700 var(--fs-xs)/1.2 var(--fonte-titulo); letter-spacing: 0.06em; color: var(--cor-link); }
+.borda-topo { border-top: 1px solid var(--painel-borda); }
+
+.secao + .secao { margin-top: var(--esp-10); }
+.contagem-titulo {
+  font: 700 var(--fs-sm)/1 var(--fonte-titulo); vertical-align: middle;
+  padding: 0.3em 0.55em; border-radius: var(--raio-1);
+  background: var(--cor-superficie-3); color: var(--cor-texto-2);
+}
+
+/* Login */
+.acesso { display: grid; gap: var(--esp-10); grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: start; }
+.acesso-apresentacao { padding-top: var(--esp-2); }
+.acesso-logo { display: block; width: min(100%, 23rem); height: auto; margin: 0 0 var(--esp-8) -0.5rem; }
+.acesso-apresentacao h1 { font-size: var(--fs-3xl); line-height: var(--lh-apertado); letter-spacing: -0.02em; max-width: 17ch; margin-bottom: var(--esp-4); }
+.acesso-lide { font-size: var(--fs-md); color: var(--cor-texto-2); max-width: 56ch; margin-bottom: var(--esp-8); }
+.regras { list-style: none; padding: 0; margin: 0; display: grid; gap: var(--esp-4); max-width: 36rem; }
+.regras li { display: flex; gap: var(--esp-4); align-items: flex-start; color: var(--cor-texto-2); }
+.regras strong { color: var(--cor-texto); }
+.regras-numero {
+  flex-shrink: 0; min-width: 3.5rem; padding: var(--esp-2) var(--esp-1); text-align: center;
+  font: 700 var(--fs-lg)/1 var(--fonte-titulo); border-radius: var(--raio-2);
+  background: var(--papel-0); color: var(--tinta-600); border: 1px solid var(--cor-borda); box-shadow: var(--sombra-1);
+}
+.acesso-entrada { padding: var(--esp-8); }
+.acesso-entrada h2 { font-size: var(--fs-xl); margin-bottom: var(--esp-1); }
+.acesso-demo { margin-top: var(--esp-8); padding-top: var(--esp-6); border-top: 1px solid var(--cor-borda); }
+.acesso-demo h3 { font-size: var(--fs-base); margin-bottom: var(--esp-1); }
+.acesso-demo p { font-size: var(--fs-sm); color: var(--cor-texto-3); margin-bottom: var(--esp-3); }
+.acesso-demo-lista { display: grid; gap: var(--esp-2); }
+.acesso-demo-item {
+  display: flex; align-items: center; gap: var(--esp-3); width: 100%; text-align: left;
+  padding: var(--esp-3); border-radius: var(--raio-2);
+  border: 1px solid var(--cor-borda); background: var(--cor-superficie-2); color: var(--cor-texto);
+  transition: border-color var(--dur-1), background-color var(--dur-1);
+}
+.acesso-demo-item:hover { border-color: var(--cor-acao); background: var(--cor-acao-suave); }
+.acesso-demo-item > .bi:first-child { color: var(--cor-link); font-size: 1.1rem; }
+.acesso-demo-item span { flex: 1; display: grid; }
+.acesso-demo-item small { color: var(--cor-texto-3); font-size: var(--fs-xs); }
+.acesso-demo-item > .bi:last-child { color: var(--cor-texto-3); transition: transform var(--dur-2) var(--curva-saida); }
+.acesso-demo-item:hover > .bi:last-child { transform: translateX(3px); color: var(--cor-link); }
+
+/* Painéis e listas */
+.painel-destaque { border-top: 3px solid var(--orquidea-300); }
+.numeros { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--esp-3); margin: 0; }
+.numeros div { padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-2); background: var(--ciano-50); }
+.numeros div:nth-child(2) { background: var(--orquidea-50); }
+.numeros div:nth-child(3) { background: var(--sol-50); }
+.numeros div:nth-child(4) { background: var(--menta-50); }
+.numeros dt { font-size: var(--fs-xs); font-weight: 500; color: var(--cor-texto-3); }
+.numeros dd { margin: 0; font: 700 var(--fs-xl)/1.1 var(--fonte-titulo); font-variant-numeric: tabular-nums; }
+.lista-simples { list-style: none; padding: 0; margin: 0; }
+.lista-simples li { display: flex; justify-content: space-between; align-items: center; gap: var(--esp-3); padding: var(--esp-2) 0; border-bottom: 1px solid var(--cor-borda); }
+.lista-simples li:last-child { border-bottom: 0; }
+.lista-simples a { display: inline-flex; gap: var(--esp-2); align-items: center; }
+.lista-curta { padding-left: 1.1rem; margin: 0; font-size: var(--fs-sm); color: var(--cor-texto-2); }
+.lista-curta li + li { margin-top: var(--esp-1); }
+.lista-curta small { color: var(--cor-texto-3); }
+
+.grade-cartoes { display: grid; gap: var(--esp-4); grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); }
+.cartao { display: flex; flex-direction: column; transition: border-color var(--dur-1), box-shadow var(--dur-1); }
+.cartao:hover { border-color: var(--cor-borda-forte); box-shadow: var(--sombra-1); }
+.cartao .painel-corpo { display: flex; flex-direction: column; height: 100%; }
+.cartao .acoes { justify-content: flex-start; margin-top: auto; }
+.cartao-marcado { border-color: var(--menta-300); background: linear-gradient(180deg, var(--menta-50), var(--papel-0) 60%); }
+
+/* Filtros */
+.filtros-linha { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.filtros-busca { max-width: 28rem; flex: 1 1 18rem; }
+.filtros-select { max-width: 18rem; flex: 0 1 16rem; }
+
+/* Abas de semestre */
+.semestres { display: flex; flex-wrap: wrap; gap: var(--esp-2); }
+.semestre {
+  display: flex; flex-direction: column; align-items: flex-start; gap: var(--esp-1);
+  padding: var(--esp-3) var(--esp-4); border-radius: var(--raio-2);
+  border: 1px solid var(--cor-borda); background: var(--cor-superficie); color: var(--cor-texto);
+  transition: border-color var(--dur-1), background-color var(--dur-1);
+}
+.semestre strong { font: 700 var(--fs-md)/1 var(--fonte-titulo); }
+.semestre:hover { border-color: var(--cor-borda-controle); }
+.semestre.ativo { border-color: var(--cor-acao); background: var(--cor-acao-suave); box-shadow: inset 0 -3px 0 var(--cor-acao); }
+
+/* Barra de ocupação da turma: marca do mínimo (3) e limite (60) */
+.col-ocupacao { min-width: 9rem; }
+.ocupacao { display: grid; gap: var(--esp-1); }
+.ocupacao-numeros { font-size: var(--fs-sm); color: var(--cor-texto-3); font-variant-numeric: tabular-nums; }
+.ocupacao-numeros strong { font: 700 var(--fs-md)/1 var(--fonte-titulo); color: var(--cor-texto); }
+.ocupacao-barra { position: relative; height: 6px; border-radius: 3px; background: var(--cor-superficie-3); }
+.ocupacao-barra span { position: absolute; inset: 0 auto 0 0; border-radius: 3px; background: var(--cor-acao); min-width: 2px; }
+.ocupacao-barra i { position: absolute; top: -3px; bottom: -3px; width: 2px; background: var(--cor-texto-3); border-radius: 1px; }
+.ocupacao.abaixo .ocupacao-barra span { background: var(--cor-aviso); }
+.ocupacao.lotada .ocupacao-barra span { background: var(--cor-erro); }
+.ocupacao.lotada .ocupacao-numeros strong { color: var(--cor-erro-texto); }
+
+/* Resumo da matrícula do aluno */
+.resumo-matricula { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--esp-3); }
+.contador {
+  display: grid; gap: var(--esp-1); padding: var(--esp-3) var(--esp-4);
+  border: 1px solid var(--cor-borda); border-radius: var(--raio-2); background: var(--cor-superficie-2);
+}
+.contador-rotulo { font-size: var(--fs-xs); font-weight: 500; color: var(--cor-texto-3); }
+.contador-valor { font: 500 var(--fs-md)/1 var(--fonte-titulo); color: var(--cor-texto-3); font-variant-numeric: tabular-nums; }
+.contador-valor strong { font-size: var(--fs-xl); font-weight: 700; color: var(--cor-texto); }
+.contador-pontos { display: flex; gap: 4px; }
+.contador-pontos i { flex: 1; height: 6px; border-radius: 3px; background: var(--cor-superficie-3); }
+.contador-pontos i.cheio { background: var(--cor-acao); }
+.contador.cheio { border-color: var(--cor-acao); }
+.inscricao { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); padding-top: var(--esp-3); border-top: 1px solid var(--cor-borda); }
+.inscricao p { margin: 0; }
+
+.lista-matriculas { list-style: none; margin: 0; padding: 0; }
+.lista-matriculas li { display: flex; flex-wrap: wrap; align-items: center; gap: var(--esp-3); padding: var(--esp-3) var(--esp-5); border-bottom: 1px solid var(--painel-borda); }
+.lista-matriculas li:last-child { border-bottom: 0; }
+
+.bloco-modal h3 { display: flex; align-items: center; gap: var(--esp-2); }
+
+@media (max-width: 1199.98px) {
+  .barra .navbar-collapse { padding-top: var(--esp-2); }
+  .barra .nav-link.active::after { left: 0; right: auto; width: 3px; height: 1.25rem; top: 50%; bottom: auto; transform: translateY(-50%); }
+  .barra .nav-link { padding-left: var(--esp-4) !important; }
+}
+@media (max-width: 991.98px) {
+  .acesso { grid-template-columns: 1fr; gap: var(--esp-8); }
+  .acesso-apresentacao { padding-top: 0; }
+  .numeros { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 575.98px) {
+  .acesso-entrada { padding: var(--esp-6) var(--esp-5); }
+  .resumo-matricula { grid-template-columns: 1fr 1fr; }
+  .resumo-matricula .contador:last-child { grid-column: 1 / -1; }
+  .filtros-select { max-width: none; flex: 1 1 100%; }
+  .lista-matriculas li { padding: var(--esp-3) var(--esp-4); }
+}
+
+/* Componentes do Bootstrap (card, badge, alert) com o visual do design system */
+.card.painel { --bs-card-bg: var(--painel-fundo); --bs-card-border-color: var(--painel-borda); --bs-card-border-radius: var(--raio-3); color: var(--cor-texto); }
+.card.painel:not(.cartao) { display: block; }
+.alert.aviso-bloco { margin-bottom: 0; border: 0; }
+.badge.selo { vertical-align: middle; }
+
+/* Tabela de currículos: ações numa linha só e nome do professor sem quebrar */
+.acoes-linha { flex-wrap: nowrap; }
+.col-professor { min-width: 8.5rem; }
+.motivo { color: var(--cor-texto-3); }

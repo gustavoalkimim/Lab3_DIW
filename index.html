@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="pt-BR" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="SIGMA, Sistema de Matrículas: currículo do semestre, matrículas em disciplinas obrigatórias e optativas, turmas dos professores e notificação ao sistema de cobranças (DIW · Laboratório 03).">
+  <title>SIGMA · Sistema de Matrículas</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link rel="preload" href="vendor/fonts/barlow-semi-condensed-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="vendor/fonts/barlow-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="vendor/bootstrap/bootstrap.min.css">
+  <link rel="stylesheet" href="vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="css/tokens.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/componentes.css">
+  <link rel="stylesheet" href="css/telas.css">
+</head>
+<body class="d-flex flex-column min-vh-100">
+  <a class="pular-conteudo" href="#conteudo">Pular para o conteúdo</a>
+
+  <nav class="navbar navbar-expand-xl navbar-light barra sticky-top" aria-label="Navegação principal">
+    <div class="container">
+      <a class="navbar-brand marca" href="#inicio" aria-label="SIGMA, início">
+        <img class="marca-logo" src="img/PNG1.png" alt="SIGMA" width="1175" height="338">
+      </a>
+      <button class="navbar-toggler d-none ms-auto" id="botao-menu" type="button" data-bs-toggle="collapse" data-bs-target="#menu-principal" aria-controls="menu-principal" aria-expanded="false" aria-label="Abrir menu">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="menu-principal">
+        <ul class="navbar-nav me-auto gap-xl-1 my-2 my-xl-0" id="menu"></ul>
+        <div class="d-flex align-items-center gap-3 pb-2 pb-xl-0" id="usuario-barra"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main id="conteudo" class="flex-grow-1" tabindex="-1">
+    <div class="container py-4 py-lg-5" id="app">
+      <div class="carregando" role="status"><span class="spinner-border spinner-border-sm" aria-hidden="true"></span>Iniciando…</div>
+    </div>
+  </main>
+
+  <footer class="rodape">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>SIGMA © 2026 · Protótipo acadêmico com dados fictícios</span>
+      <span>DIW · Laboratório 03 · PUC Minas</span>
+    </div>
+  </footer>
+
+  <div class="modal fade" id="modal" tabindex="-1" aria-labelledby="modal-titulo" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h2 class="modal-title fs-5" id="modal-titulo"></h2>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body" id="modal-corpo"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" id="toasts" aria-live="polite"></div>
+
+  <noscript><div class="container py-4">Ative o JavaScript para usar o sistema.</div></noscript>
+  <script src="vendor/bootstrap/bootstrap.bundle.min.js"></script>
+  <script src="vendor/supabase/supabase.js"></script>
+  <script type="module" src="js/paginas/app.js"></script>
+</body>
+</html>
